@@ -30,6 +30,16 @@ export function units(lang: string, value: string | number, symbol: string): str
   return `${amountOnly(lang, value)}${NBSP}${symbol}`;
 }
 
+/** A fee as people read it: two decimals, and "< 0,01" for a fee that rounds to nothing. */
+export function feeUnits(lang: string, value: string | number, symbol: string): string {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return `${String(value)}${NBSP}${symbol}`;
+  const two = (x: number) =>
+    new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+  if (n > 0 && n < 0.005) return `<${NBSP}${two(0.01)}${NBSP}${symbol}`;
+  return `${two(n)}${NBSP}${symbol}`;
+}
+
 /** An exchange rate: two decimals from 100 up, four below ("1.488,50"). */
 export function rate(lang: string, value: string | number): string {
   const n = Number(value);

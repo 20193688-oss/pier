@@ -781,6 +781,38 @@ const p2p: typeof es = {
   },
   overview: {
     title: 'Overview',
+    firstSteps: {
+      badge: 'New',
+      progress: '{done} of {total} done',
+      tabsLabel: 'What you want to do',
+      tabs: { exchange: 'To exchange', collect: 'To collect' },
+      title: {
+        exchange: 'First steps to take orders',
+        collect: 'First steps to collect payments',
+      },
+      steps: {
+        wallet: 'Register your wallet',
+        collectWallet: 'Register the wallet that collects',
+        deposit: 'Deposit liquidity',
+        methods: 'Add your Yape, Plin or CCI',
+        offer: 'Publish your first offer',
+        charge: 'Create a test charge',
+        connect: 'Connect your system (optional)',
+      },
+      hints: {
+        wallet: 'In Liquidity: the wallet you will trade from.',
+        collectWallet: 'In Liquidity: where your payments arrive.',
+        deposit: 'In Liquidity: the digital dollars you fill orders with.',
+        methods: 'In Payment methods: where your customers pay you.',
+        offer: 'In Offers: your price and the amounts you take.',
+        charge: 'In Charges: a link or QR to try how you get paid.',
+        connect: 'In Webhooks: {brand} tells your system when you get paid.',
+      },
+      start: 'Start',
+      doneStep: 'Done',
+      ownersOnly: 'An owner or admin of the organization takes these steps. Ask one of them.',
+      hide: 'Hide',
+    },
     figuresLabel: 'The market in figures',
     figures: {
       live: 'Orders in progress',

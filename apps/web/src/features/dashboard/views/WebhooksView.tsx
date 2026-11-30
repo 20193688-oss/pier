@@ -80,7 +80,7 @@ export function WebhooksView() {
       {!canWrite && <Notice className="mb-6">{w.ownersOnly}</Notice>}
       <aside className="mb-6 flex flex-wrap items-start gap-3 rounded-[16px] bg-well p-4">
         <Icon name="lock" className="mt-0.5 shrink-0" />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_14rem]">
           <b>{w.verifyTitle}</b>
           <p className="mt-1 text-[0.9375rem] text-ink-2">{w.verifyBody}</p>
         </div>

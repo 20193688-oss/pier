@@ -59,10 +59,13 @@ export function CopyButton({
 export function CopyRow({
   label,
   value,
+  shown,
   big = false,
 }: {
   label: string;
   value: string;
+  /* What the row shows when not the whole value (a shortened address); the copy is always whole. */
+  shown?: string;
   big?: boolean;
 }) {
   return (
@@ -70,7 +73,7 @@ export function CopyRow({
       <div className="min-w-0">
         <div className="text-[0.8125rem] text-ink-3">{label}</div>
         <div className={`num break-all ${big ? 'text-[1.125rem] font-semibold' : 'font-medium'}`}>
-          {value}
+          {shown ?? value}
         </div>
       </div>
       <CopyButton value={value} label={label} />

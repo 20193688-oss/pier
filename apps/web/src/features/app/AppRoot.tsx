@@ -8,6 +8,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { useDocumentMeta, useI18n } from '@/i18n';
 import { sessionGate, useSession } from '@/lib/session';
 import { Spinner } from '@/components/ui/controls';
+import { useToast } from '@/components/ui/Toast';
 import { AppDataProvider, useAppData } from '@/features/app/data';
 import { AppFrame, TAB_PATHS } from '@/features/app/shell';
 import { initPwa } from '@/lib/pwa';
@@ -191,7 +192,7 @@ function Frame() {
               </Signed>
             }
           />
-          <Route path="*" element={<Navigate to="/app" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </AppFrame>
@@ -204,4 +205,14 @@ export default function AppRoot() {
       <Frame />
     </AppDataProvider>
   );
+}
+
+/** An address the app does not have: say so, then go home (never a silent jump). */
+function NotFound() {
+  const { t } = useI18n();
+  const toast = useToast();
+  useEffect(() => {
+    toast(t.app.notFound, 'info');
+  }, [toast, t]);
+  return <Navigate to="/app" replace />;
 }

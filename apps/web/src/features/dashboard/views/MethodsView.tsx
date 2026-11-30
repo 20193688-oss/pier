@@ -128,7 +128,7 @@ export function MethodsView() {
             {methods.map((method) => (
               <li key={method.id} className="sheet p-4">
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <div className="flex min-w-0 flex-[1_1_16rem] items-center gap-3">
                     <CurrencyMark code={method.currency} size={36} />
                     <div className="min-w-0">
                       <p className="font-semibold">

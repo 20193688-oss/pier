@@ -52,6 +52,7 @@ const app = {
     save: 'Guardar @usuario',
     saved: 'Listo: ahora eres @{handle}.',
   },
+  notFound: 'Esa página no existe en la app. Te llevamos al inicio.',
   home: {
     greeting: 'Hola, @{handle}',
     greetingNoHandle: 'Hola',
@@ -86,9 +87,9 @@ const app = {
     coinActive: 'La moneda de la app',
   },
   activate: {
-    title: 'Activa tu wallet',
-    body: 'Un paso para poder recibir USDC. Es gratis: {brand} paga la reserva de la red.',
-    cta: 'Activar wallet',
+    title: 'Activa tu cuenta',
+    body: 'Un paso para poder recibir dólares digitales (USDC). Es gratis: {brand} paga el costo de la red.',
+    cta: 'Activar cuenta',
     step: 'Activar USDC en tu wallet',
     done: 'Tu wallet está lista para recibir USDC.',
   },
@@ -128,6 +129,11 @@ const app = {
   },
   send: {
     title: 'Enviar',
+    howTitle: 'Cómo funciona',
+    how: [
+      'A un @usuario o una dirección de Stellar: llega al instante y sin comisión de red.',
+      'A una cuenta bancaria: un cambista hace la transferencia y te deja el comprobante en el chat.',
+    ],
     steps: ['Para', 'Monto', 'Revisión', 'Listo'],
     to: 'Para',
     toLabel: '@usuario, dirección de Stellar o cuenta bancaria',
@@ -198,15 +204,33 @@ const app = {
   },
   add: {
     title: 'Agregar dinero',
-    lede: 'Compra USDC pagando con Yape, Plin o una transferencia. Un cambista con historial te los envía.',
+    howTitle: 'Cómo funciona',
+    how: [
+      'Escribe cuánto quieres comprar y elige cómo pagas.',
+      'Paga el monto exacto desde una cuenta a tu nombre y avisa que pagaste.',
+      'El cambista confirma tu pago y los dólares llegan a tu cuenta.',
+    ],
+    lede: 'Compra dólares digitales (USDC) con Yape, Plin o una transferencia. Un cambista con historial te los envía.',
   },
   sendBank: {
     title: 'Enviar a una cuenta bancaria',
+    howTitle: 'Cómo funciona',
+    how: [
+      'Escribe cuánto envías y los datos de la cuenta que recibe.',
+      'Tus dólares quedan apartados en la orden.',
+      'Un cambista hace la transferencia y deja el comprobante en el chat. Entrega los dólares cuando la persona te confirme que le llegó.',
+    ],
     lede: 'Envías USDC y la persona recibe el dinero en su cuenta, en su moneda. Un cambista del mercado hace la transferencia y te deja el comprobante en el chat de la orden.',
   },
   withdraw: {
     title: 'Retirar a tu cuenta',
-    lede: 'Vende USDC y recibe el dinero en tu Yape, Plin o cuenta bancaria. Los USDC quedan bloqueados hasta que confirmes que llegó el dinero.',
+    howTitle: 'Cómo funciona',
+    how: [
+      'Escribe cuánto vendes y a qué cuenta quieres recibir.',
+      'Tus dólares quedan apartados en la orden mientras el cambista te paga.',
+      'El cambista te paga. Revisa tu Yape o tu banco y recién entrega los dólares.',
+    ],
+    lede: 'Vende tus dólares digitales (USDC) y recibe soles en tu Yape, Plin o cuenta. Quedan apartados y protegidos hasta que confirmes que te llegó el dinero.',
   },
   order: {
     title: 'Tu orden',
@@ -260,7 +284,8 @@ const app = {
     disputeBody:
       'Tus USDC siguen bloqueados hasta que {brand} revise el pago. Guarda el ticket o la captura.',
     disputeStep: 'Abrir la disputa',
-    settleNote: 'Si nadie hace nada, el pago se libera solo {time} después de marcado como pagado.',
+    settleNote:
+      'Si no respondes, el pago se entrega solo {time} después de que el cambista lo marque como pagado.',
     doneTitle: 'Pagado',
     doneBody: 'El comercio cobró {amount}.',
     cancelledTitle: 'Pago cancelado',
@@ -345,7 +370,7 @@ const app = {
     choose: 'Elegir',
     address: 'Tu dirección',
     network: 'Red',
-    wallet: 'Wallet',
+    wallet: 'Conectada con',
     currency: 'Moneda local',
     language: 'Idioma',
     theme: 'Tema',
@@ -355,7 +380,7 @@ const app = {
     iosHint: 'En el iPhone: toca Compartir y luego "Agregar a inicio".',
     recovery: 'Recuperación y exportación',
     recoveryBody: 'Métodos para recuperar tu wallet y exportar su clave.',
-    dashboard: 'Panel para comercios',
+    dashboard: 'Panel para cambistas y empresas',
     signOut: 'Salir',
     signOutConfirm: '¿Salir de {brand} en este dispositivo?',
     version: 'Versión {version}',

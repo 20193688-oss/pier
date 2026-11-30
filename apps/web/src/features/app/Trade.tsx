@@ -13,7 +13,7 @@ import { TradeForm } from '@/features/trade/TradeForm';
 import { saveQuoteTerms, saveSteps } from '@/lib/p2p/steps';
 import { useAppData } from '@/features/app/data';
 import { Screen } from '@/features/app/shell';
-import { WalletSummary } from '@/features/app/parts';
+import { HowItWorks, WalletSummary } from '@/features/app/parts';
 import type { P2pSide } from '@/lib/p2p/types';
 
 const NOT_DETAILS = new Set(['currency', 'amount', 'rail']);
@@ -62,6 +62,7 @@ export default function Trade({ side, toOther = false }: { side: P2pSide; toOthe
           }}
         />
       )}
+      {step === 'form' && <HowItWorks title={words.howTitle} steps={words.how} />}
     </Screen>
   );
 }

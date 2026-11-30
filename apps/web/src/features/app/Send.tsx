@@ -24,7 +24,7 @@ import { bankRecipient, bankSendPath, maskAccount } from '@/lib/app/bank-recipie
 import { useSession } from '@/lib/session';
 import { useAppData } from '@/features/app/data';
 import { Screen } from '@/features/app/shell';
-import { Facts, useLocal, useUsd, WalletSummary } from '@/features/app/parts';
+import { Facts, HowItWorks, useLocal, useUsd, WalletSummary } from '@/features/app/parts';
 
 interface Recipient {
   /* What the person typed or picked: `@handle` or an address. */
@@ -448,6 +448,7 @@ export default function Send() {
           </span>
           <Icon name="chevronRight" size={18} className="chev" />
         </Link>
+        <HowItWorks title={s.howTitle} steps={s.how} />
         {recent.length > 0 && (
           <section aria-labelledby="recent-to">
             <h2

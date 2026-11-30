@@ -301,15 +301,15 @@ test('pay a charge from the balance, or in soles through the checkout (English)'
 test('a new wallet activates for free, then can receive (Spanish)', async ({ page }) => {
   const errors = trackErrors(page);
   await appSignIn(page, 'es', 'fresh');
-  await expect(page.getByRole('heading', { name: 'Activa tu wallet' })).toBeVisible({
+  await expect(page.getByRole('heading', { name: 'Activa tu cuenta' })).toBeVisible({
     timeout: 15_000,
   });
-  await page.getByRole('button', { name: 'Activar wallet' }).click();
+  await page.getByRole('button', { name: 'Activar cuenta' }).click();
   await expect(page.getByText('Tu wallet está lista para recibir USDC.').first()).toBeVisible({
     timeout: 20_000,
   });
   await expect(page.getByTestId('balance')).toHaveText('US$ 0,00');
-  await expect(page.getByRole('heading', { name: 'Activa tu wallet' })).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Activa tu cuenta' })).toBeHidden();
   expect(errors).toEqual([]);
 });
 
@@ -318,7 +318,8 @@ test('profile: address, language, and sign out (English)', async ({ page }) => {
   await appSignIn(page, 'en');
   await page.getByRole('link', { name: 'Profile' }).click();
   await expect(page.getByText('Your address')).toBeVisible();
-  await expect(page.getByText(/^G[A-Z2-7]{55}$/)).toBeVisible();
+  // The address is shown short (start and end); the copy button copies it whole.
+  await expect(page.getByText(/^G[A-Z2-7]{5}…[A-Z2-7]{4}$/).first()).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Sign out' }).click();
   await expect(

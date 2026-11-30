@@ -112,7 +112,13 @@ export default function Me() {
         </section>
 
         <Group title={m.groups.wallet}>
-          {session && <CopyRow label={m.address} value={session.address} />}
+          {session && (
+            <CopyRow
+              label={m.address}
+              value={session.address}
+              shown={shortAddress(session.address)}
+            />
+          )}
           <Row label={m.network}>{network?.name ?? '-'}</Row>
           <Row label={m.wallet}>{wallet?.label ?? '-'}</Row>
         </Group>

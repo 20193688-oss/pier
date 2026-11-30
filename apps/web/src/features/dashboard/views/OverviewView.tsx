@@ -4,10 +4,15 @@ import { Link } from 'react-router';
 import { fmt, useI18n } from '@/i18n';
 import {
   accounts as accountsApi,
+  charges as chargesApi,
   clientOrders,
   merchant as merchantApi,
+  methods as methodsApi,
   offers as offersApi,
+  webhooks as webhooksApi,
 } from '@/lib/api/endpoints';
+import { firstStepsClosed } from '@/lib/dashboard/first-steps';
+import { FirstSteps } from '@/features/dashboard/FirstSteps';
 import { bpsLabel, fromBaseUnits } from '@/lib/p2p/amounts';
 import { decimalsFrom } from '@/lib/p2p/normalize';
 import { isTerminal, merchantActions } from '@/lib/p2p/orders';
@@ -22,7 +27,7 @@ import { isStale } from '@/features/dashboard/views/OffersView';
 export function OverviewView() {
   const { t, lang } = useI18n();
   const v = t.p2p.overview;
-  const { scope, market, org } = useDash();
+  const { scope, market, org, canWrite } = useDash();
   const load = useLoad(async () => {
     if (!market) return null;
     const dec = decimalsFrom(market);
@@ -35,7 +40,15 @@ export function OverviewView() {
     const accounts = await Promise.all(
       list.map((a) => accountsApi.get(scope, a.id).catch(() => a)),
     );
-    return { mine, client, offers, accounts };
+    // The first-steps card's facts: only while it can still show on this device.
+    const steps = firstStepsClosed(scope.org ?? '', scope.tier ?? '')
+      ? null
+      : await Promise.all([
+          methodsApi.list(scope).catch(() => []),
+          chargesApi.list(scope).catch(() => []),
+          webhooksApi.list(scope).catch(() => []),
+        ]);
+    return { mine, client, offers, accounts, steps };
   }, [scope.org, scope.tier, market]);
 
   return (
@@ -72,6 +85,21 @@ export function OverviewView() {
           const toAct = d.mine.filter((x) => merchantActions(x).some((a) => a !== 'cancel'));
           return (
             <>
+              {d.steps && (
+                <FirstSteps
+                  org={scope.org ?? ''}
+                  tier={scope.tier ?? ''}
+                  canWrite={canWrite}
+                  facts={{
+                    wallets: d.accounts.length,
+                    liquidity: free,
+                    methods: d.steps[0].length,
+                    activeOffers,
+                    charges: d.steps[1].length,
+                    webhooks: d.steps[2].length,
+                  }}
+                />
+              )}
               <Figures
                 label={v.figuresLabel}
                 items={[

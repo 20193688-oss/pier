@@ -8,6 +8,7 @@ import {
   currencyName,
   dayLabel,
   duration,
+  feeUnits,
   groupByDay,
   money,
   NBSP,
@@ -112,4 +113,13 @@ test('groupByDay: keeps the order and cuts it into runs under one heading each',
 test('timeOnly: the time of day, empty for a missing date', () => {
   assert.match(timeOnly('es', new Date(2026, 10, 20, 14, 5).toISOString()), /^14:05$/);
   assert.equal(timeOnly('es', undefined), '');
+});
+
+test('feeUnits: a fee in two decimals, and "< 0,01" when it rounds to nothing', () => {
+  assert.equal(feeUnits('es', '0.079576', 'USDC'), `0,08${NBSP}USDC`);
+  assert.equal(feeUnits('en', '0.15', 'USDC'), `0.15${NBSP}USDC`);
+  assert.equal(feeUnits('es', '1234.5', 'USDC'), `1234,50${NBSP}USDC`);
+  assert.equal(feeUnits('es', '0.003', 'USDC'), `<${NBSP}0,01${NBSP}USDC`);
+  assert.equal(feeUnits('es', '0', 'USDC'), `0,00${NBSP}USDC`);
+  assert.equal(feeUnits('es', 'n/a', 'USDC'), `n/a${NBSP}USDC`);
 });
