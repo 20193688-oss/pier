@@ -310,7 +310,7 @@ export function SignIn({
             </button>
           </form>
         ) : (
-          <form className="flex flex-col gap-3" onSubmit={sendCode}>
+          <form className="flex flex-col gap-3" onSubmit={sendCode} noValidate>
             <Field
               label={w.email}
               type="email"
@@ -318,7 +318,11 @@ export function SignIn({
               autoComplete="email"
               placeholder={w.emailPlaceholder}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error === w.badEmail) setError(null);
+              }}
+              error={error === w.badEmail ? error : null}
             />
             <button type="submit" className="btn btn-ink btn-lg w-full">
               {w.continue}
@@ -395,7 +399,7 @@ export function SignIn({
         </div>
       )}
 
-      {error && <Notice tone="error">{error}</Notice>}
+      {error && error !== w.badEmail && <Notice tone="error">{error}</Notice>}
     </div>
   );
 }

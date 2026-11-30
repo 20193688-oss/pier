@@ -801,6 +801,39 @@ const p2p = {
   },
   overview: {
     title: 'Resumen',
+    firstSteps: {
+      badge: 'Nuevo',
+      progress: '{done} de {total} listos',
+      tabsLabel: 'Qué quieres hacer',
+      tabs: { exchange: 'Para cambiar', collect: 'Para cobrar' },
+      title: {
+        exchange: 'Primeros pasos para atender órdenes',
+        collect: 'Primeros pasos para cobrar',
+      },
+      steps: {
+        wallet: 'Registra tu billetera',
+        collectWallet: 'Registra la billetera que cobra',
+        deposit: 'Deposita liquidez',
+        methods: 'Agrega tu Yape, Plin o CCI',
+        offer: 'Publica tu primera oferta',
+        charge: 'Crea un cobro de prueba',
+        connect: 'Conecta tu sistema (opcional)',
+      },
+      hints: {
+        wallet: 'En Liquidez: la billetera desde la que vas a operar.',
+        collectWallet: 'En Liquidez: donde llegan tus cobros.',
+        deposit: 'En Liquidez: los dólares digitales con los que atiendes las órdenes.',
+        methods: 'En Medios de cobro: donde te pagan los clientes.',
+        offer: 'En Ofertas: tu precio y los montos que aceptas.',
+        charge: 'En Cobros: un enlace o QR para probar cómo te pagan.',
+        connect: 'En Webhooks: {brand} avisa a tu sistema cuando te pagan.',
+      },
+      start: 'Empezar',
+      doneStep: 'Listo',
+      ownersOnly:
+        'Estos pasos los hace un dueño o administrador de la organización. Pídeselo a uno de ellos.',
+      hide: 'Ocultar',
+    },
     figuresLabel: 'El mercado en cifras',
     figures: {
       live: 'Órdenes en curso',

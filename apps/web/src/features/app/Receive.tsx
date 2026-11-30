@@ -230,7 +230,7 @@ export default function Receive() {
             {!profile?.handle && <p className="text-[0.875rem] text-ink-3">{r.noHandle}</p>}
             <div className="sheet w-full divide-y divide-line px-5 text-left">
               {plain && !sep7 && <CopyRow label={r.link} value={plain} />}
-              <CopyRow label={r.address} value={address} />
+              <CopyRow label={r.address} value={address} shown={shortAddress(address)} />
             </div>
             <div className="w-full text-left">{sep7Row}</div>
           </div>

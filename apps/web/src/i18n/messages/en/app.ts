@@ -51,6 +51,7 @@ const app = {
     save: 'Save @handle',
     saved: 'Done: you are now @{handle}.',
   },
+  notFound: 'That page does not exist in the app. We took you home.',
   home: {
     greeting: 'Hi, @{handle}',
     greetingNoHandle: 'Hi',
@@ -85,9 +86,9 @@ const app = {
     coinActive: 'The app’s coin',
   },
   activate: {
-    title: 'Activate your wallet',
-    body: 'One step so you can receive USDC. It is free: {brand} pays the network reserve.',
-    cta: 'Activate wallet',
+    title: 'Activate your account',
+    body: 'One step so you can receive digital dollars (USDC). It is free: {brand} pays the network cost.',
+    cta: 'Activate account',
     step: 'Activate USDC in your wallet',
     done: 'Your wallet is ready to receive USDC.',
   },
@@ -126,6 +127,11 @@ const app = {
   },
   send: {
     title: 'Send',
+    howTitle: 'How it works',
+    how: [
+      'To a @handle or a Stellar address: it arrives at once, with no network fee.',
+      'To a bank account: a merchant makes the transfer and leaves you the receipt in the chat.',
+    ],
     steps: ['To', 'Amount', 'Review', 'Done'],
     to: 'To',
     toLabel: '@handle, Stellar address or bank account',
@@ -195,16 +201,34 @@ const app = {
     preview: 'Your request',
   },
   add: {
+    howTitle: 'How it works',
+    how: [
+      'Type how much you want to buy and choose how you pay.',
+      'Pay the exact amount from an account in your name and say you paid.',
+      'The merchant confirms your payment and the dollars reach your account.',
+    ],
     title: 'Add money',
-    lede: 'Buy USDC paying with Yape, Plin or a bank transfer. A merchant with a track record sends them to you.',
+    lede: 'Buy digital dollars (USDC) with Yape, Plin or a bank transfer. A merchant with a track record sends them to you.',
   },
   sendBank: {
+    howTitle: 'How it works',
+    how: [
+      'Type how much you send and the details of the receiving account.',
+      'Your dollars are set aside in the order.',
+      'A merchant makes the transfer and leaves the receipt in the chat. Hand over the dollars once the person confirms it arrived.',
+    ],
     title: 'Send to a bank account',
     lede: 'You send USDC and the person gets the money in their account, in their currency. A market merchant makes the transfer and leaves you the receipt in the order’s chat.',
   },
   withdraw: {
+    howTitle: 'How it works',
+    how: [
+      'Type how much you sell and the account you want to be paid in.',
+      'Your dollars are set aside in the order while the merchant pays you.',
+      'The merchant pays you. Check your Yape or your bank, and only then hand over the dollars.',
+    ],
     title: 'Withdraw to your account',
-    lede: 'Sell USDC and get local money in your Yape, Plin or bank account. The USDC stay locked until you confirm the money arrived.',
+    lede: 'Sell your digital dollars (USDC) and get soles in your Yape, Plin or account. They stay set aside and protected until you confirm the money arrived.',
   },
   order: {
     title: 'Your order',
@@ -259,7 +283,7 @@ const app = {
       'Your USDC stay locked until {brand} reviews the payment. Keep the receipt or a screenshot.',
     disputeStep: 'Open the dispute',
     settleNote:
-      'If nobody acts, the payment is released by itself {time} after it was marked paid.',
+      'If you do not answer, the payment is handed over by itself {time} after the merchant marks it paid.',
     doneTitle: 'Paid',
     doneBody: 'The shop got {amount}.',
     cancelledTitle: 'Payment cancelled',
@@ -344,7 +368,7 @@ const app = {
     choose: 'Pick one',
     address: 'Your address',
     network: 'Network',
-    wallet: 'Wallet',
+    wallet: 'Connected with',
     currency: 'Local currency',
     language: 'Language',
     theme: 'Theme',
@@ -354,7 +378,7 @@ const app = {
     iosHint: 'On iPhone: tap Share, then "Add to Home Screen".',
     recovery: 'Recovery and export',
     recoveryBody: 'Ways to recover your wallet and to export its key.',
-    dashboard: 'Merchant dashboard',
+    dashboard: 'Dashboard for merchants and businesses',
     signOut: 'Sign out',
     signOutConfirm: 'Sign out of {brand} on this device?',
     version: 'Version {version}',

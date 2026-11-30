@@ -402,3 +402,17 @@ export function WalletSummary() {
     </section>
   );
 }
+
+/** A folded "how it works" box: the same one Pay by QR shows, with the steps numbered. */
+export function HowItWorks({ title, steps }: { title: string; steps: readonly string[] }) {
+  return (
+    <details className="rounded-[16px] border border-line px-4 py-3">
+      <summary className="cursor-pointer font-semibold">{title}</summary>
+      <ol className="mt-2 flex list-decimal flex-col gap-1 pl-5 text-[0.9375rem] text-ink-2">
+        {steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+    </details>
+  );
+}

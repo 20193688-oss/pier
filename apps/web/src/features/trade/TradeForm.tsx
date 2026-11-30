@@ -29,7 +29,16 @@ import { integratorBpsFor, trustQuote, type AcceptedQuote } from '@/lib/p2p/fees
 import { decimalsOf } from '@/lib/p2p/normalize';
 import { saveRecipient } from '@/lib/p2p/steps';
 import { countdown, msLeft } from '@/lib/p2p/orders';
-import { currencyName, money, percent, rate, shortAddress, units } from '@/lib/format';
+import {
+  currencyName,
+  duration,
+  feeUnits,
+  money,
+  percent,
+  rate,
+  shortAddress,
+  units,
+} from '@/lib/format';
 import { isDollarToken, usd, USDC_DECIMALS } from '@/lib/app/money';
 import { Field, Notice, Skeleton, Spinner } from '@/components/ui/controls';
 import { Icon } from '@/components/ui/Icon';
@@ -534,20 +543,35 @@ export function TradeForm({
         before: rate(lang, priceNote.from),
       })
     : '';
-  const stats = fresh?.merchant
-    ? [
-        fresh.merchant.completed === 1
-          ? p.merchant.completedOne
-          : fresh.merchant.completed > 0
-            ? fmt(p.merchant.completed, {
-                n: new Intl.NumberFormat(lang).format(fresh.merchant.completed),
-              })
-            : p.merchant.new,
-        fresh.merchant.completionRate != null
-          ? fmt(p.merchant.rate, { rate: percent(lang, fresh.merchant.completionRate) })
-          : null,
-      ].filter(Boolean)
-    : [];
+  // The merchant's record, one line each: how reliable, how fast (only on a purchase: it measures
+  // how long the merchant takes to release the dollars once paid), how many orders.
+  const m = fresh?.merchant;
+  const stats: { text: string; strong?: boolean }[] = !m
+    ? []
+    : m.completed === 0
+      ? [{ text: p.merchant.new }]
+      : [
+          ...(m.completionRate != null
+            ? [{ text: fmt(a.reputation.rate, { rate: percent(lang, m.completionRate) }) }]
+            : []),
+          ...(side === 'BUY' && m.medianReleaseSeconds != null
+            ? [
+                {
+                  text: fmt(a.reputation.release, {
+                    time: duration(m.medianReleaseSeconds, t.common.time),
+                  }),
+                  strong: true,
+                },
+              ]
+            : []),
+          {
+            text:
+              m.completed === 1
+                ? a.reputation.ordersOne
+                : fmt(a.reputation.orders, { n: new Intl.NumberFormat(lang).format(m.completed) }),
+          },
+        ];
+  const feeBps = network?.protocolFeeBps ?? null;
 
   if (step === 'details' && fresh && session) {
     const show = (k: string) => (touched[k] ? payerErrors[k] : null);
@@ -760,15 +784,30 @@ export function TradeForm({
               <span className="text-ink-3">{a.merchant}</span>
               <span className="text-right">
                 <b className="font-semibold">{fresh.merchant.displayName}</b>
-                {stats.length > 0 && (
-                  <span className="block text-[0.8125rem] text-ink-3">{stats.join(', ')}</span>
-                )}
+                {stats.map((s) => (
+                  <span
+                    key={s.text}
+                    className={`block text-[0.8125rem] ${s.strong ? 'font-semibold text-accent' : 'text-ink-3'}`}
+                  >
+                    {s.text}
+                  </span>
+                ))}
               </span>
             </div>
             <div className="flex justify-between gap-3">
-              <span className="text-ink-3">{a.fee}</span>
-              <span className="num">{units(lang, fresh.protocolFee, symbol)}</span>
+              <span className="text-ink-3">
+                {feeBps != null ? fmt(a.feeRate, { rate: bpsLabel(feeBps, lang) }) : a.fee}
+              </span>
+              <span className="num" title={units(lang, fresh.protocolFee, symbol)}>
+                {feeUnits(lang, fresh.protocolFee, symbol)}
+              </span>
             </div>
+            {market.sponsor.enabled && (
+              <div className="flex justify-between gap-3">
+                <span className="text-ink-3">{a.networkFee}</span>
+                <span className="font-semibold text-ok">{a.networkFree}</span>
+              </div>
+            )}
             {Number(fresh.integratorFee) > 0 && quote.accepted && (
               <div className="flex flex-col gap-0.5">
                 <div className="flex justify-between gap-3">
