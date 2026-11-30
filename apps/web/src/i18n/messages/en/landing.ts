@@ -8,7 +8,8 @@ const landing: typeof es = {
   eyebrow: 'USDC on Stellar, no network fees',
   hero: {
     title: 'From soles to digital dollars, with Yape',
-    body: 'Peru has no Stellar ramp for soles yet: going from soles to digital dollars depends on foreign exchanges. Here you pay with Yape, Plin or CCI, a merchant with a track record sends you USDC, and the money stays in a contract until it is confirmed. You can also send and pay by QR in other countries.',
+    why: 'Peru has no Stellar ramp for soles yet: going from soles to digital dollars depends on foreign exchanges.',
+    body: 'Here you pay with Yape, Plin or CCI, a merchant with a track record sends you USDC, and the money stays in a contract until it is confirmed. You can also send and pay by QR in other countries.',
     open: 'Create account',
     merchant: 'I am a merchant',
     rails:
@@ -17,30 +18,21 @@ const landing: typeof es = {
   slip: {
     caption:
       'This is what an order looks like: the exact amount, the account and the time you have left.',
-    order: 'Purchase order',
-    transfer: 'Transfer exactly',
-    to: 'To this account',
-    holder: 'Holder',
-    account: 'Account',
-    receive: 'You receive',
-    left: 'Time to pay',
     locked: 'Locked in the contract until the merchant confirms',
-    button: 'I transferred',
   },
-  frame: {
-    url: '{brand} · Add money',
-    wallet: 'My wallet',
-    steps: ['Amount', 'Payment', 'Done'],
-    context: 'Purchase by bank transfer to {merchant}',
-    price: 'Price',
-    priceValue: '{price} per USDC',
-    back: 'Back',
+  shots: {
+    home: 'The home screen of the {brand} app',
+    amount: 'The {brand} app: you type the amount and see what you receive',
+    order: 'The {brand} app: the order with the exact amount and the merchant’s account',
+    done: 'The {brand} app: the order completed and the USDC in your wallet',
+    activity: 'The {brand} app: your activity',
+    offers: 'The {brand} dashboard for merchants: your offers',
+    charges: 'The {brand} dashboard for businesses: your charges',
   },
   how: {
     title: 'How a purchase works',
     lede: 'No ads board, no haggling: you type an amount and the market picks the merchant.',
     stepLabel: 'Step {n}',
-    ui: { pay: 'You pay', with: 'Pay with', method: 'Yape', received: 'You received' },
     steps: [
       {
         title: 'Type the amount',
@@ -79,7 +71,7 @@ const landing: typeof es = {
       },
     ],
     cta: 'Open the app',
-    pick: { title: 'What would you like to do?', url: '{brand} · Home' },
+    pick: { title: 'What would you like to do?' },
   },
   trust: {
     title: 'How each payment is protected',

@@ -439,7 +439,9 @@ offered to liquidity merchants.
       beside it the live request (its QR, its link, copy/share, the SEP-7 switch).
   - Profile: an identity header, then grouped settings (Wallet, Preferences, The app), sign out.
   - Welcome: the words, three feature rows and the two ways in; the brand panel on the right
-    from a tablet up.
+    from a tablet up. On a phone it opens on a night scene (Pier's logo drawn in, Stellar's beside
+    it, the pill «USDC en Stellar, sin comisión de red») and a sheet slides up with the rest
+    (2026-11-30; once per visit, never with reduced motion: `src/lib/intro.ts`).
   - Merchant dashboard: a top header (organization, test/live, account, language, theme), group
     tabs and section tabs instead of the sidebar.
   - Hosted charge page: a two-column checkout (a summary with the payer's steps beside the
@@ -448,9 +450,21 @@ offered to liquidity merchants.
   product-flow reference the owner chose): `.site-clean` swaps the tokens to solid white surfaces
   on a pale page (Abismo surfaces on dark), hairline rules between sections, guide lines on the
   content's edges (`.site-guides`, from 1160px), regular-weight titles, Cobalto pills with a soft
-  grey secondary (`.btn-soft`). The landing shows the product's own screens in browser frames
-  (`.frame`: the pay screen with its step rail, the steps' fragments, the app's «¿Qué quieres
-  hacer?» picker, the API request and response).
+  grey secondary (`.btn-soft`). The landing (redesigned 2026-11-30, texts unchanged, only
+  reordered) opens on a night scene in either theme: an entrance where Pier's logo draws itself
+  in and Stellar's slides in beside it, then the hero with an order in the app. The rest follows
+  the reader's theme: the «why» on a Marea band; each purchase step on its app screen; the app's
+  «¿Qué quieres hacer?» picker in a phone; the dashboard's Offers and Charges in browser frames
+  with the API request and response. The
+  screens are captures of the demo in `apps/web/public/landing/<es|en>/` (webp; retake them when
+  those screens change).
+- Stellar's logo (`components/ui/StellarLogo.tsx`, the official SVG from `@stellar/design-system`,
+  Apache-2.0) sits beside Pier's in the site header, the landing's entrance and the welcome:
+  unaltered, black on light and white on dark (`--stellar-mark`), smaller than Pier's and set
+  apart by a hairline, as the SDF's brand policy (stellar.org/brand-policy) asks. The policy also
+  asks for the notice now in the footer (`common.footer.stellar`); it does not cover animating the
+  logo, so the entrance only fades and slides it as a whole. Open: confirm with the SDF, or keep it
+  still.
 - The logo is the brand kit's (Pier_Marca v2, `02_Logo/SVG_editable`): the symbol is a «P»
   shaped like a pier, split in two halves; the wordmark sets it before «ier» and the dot of the i.
   The geometry is copied into `apps/web/src/components/ui/logo-paths.ts` (no generator); `Logo`

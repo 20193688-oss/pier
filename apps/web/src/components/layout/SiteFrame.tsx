@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { Logo } from '@/components/ui/Logo';
+import { StellarLogo } from '@/components/ui/StellarLogo';
 import { Icon } from '@/components/ui/Icon';
 import { Address } from '@/components/ui/misc';
 import { ConnectDialog } from '@/components/wallet/ConnectDialog';
@@ -96,6 +97,11 @@ export function SiteHeader() {
         <Link to="/" aria-label={n.home} className="mr-2 rounded-[10px]">
           <Logo />
         </Link>
+        {/* The market runs on Stellar: its logo, apart from and smaller than Pier's. */}
+        <span className="-ml-1 mr-2 flex items-center gap-3 text-ink">
+          <span className="lockup-rule h-6" aria-hidden="true" />
+          <StellarLogo height={14} />
+        </span>
         <nav aria-label={n.label} className="hidden items-center gap-1 lg:flex">
           {links.map((l) =>
             l.plain ? (
@@ -231,6 +237,10 @@ export function SiteFooter() {
             </li>
           </ul>
         </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 border-t border-line px-6 py-6 text-[0.8125rem] text-ink-3 sm:px-8">
+        <StellarLogo height={14} />
+        <p className="max-w-[52rem]">{f.stellar}</p>
       </div>
     </footer>
   );

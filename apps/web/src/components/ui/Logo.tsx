@@ -94,3 +94,39 @@ export function Logo({
     </svg>
   );
 }
+
+/** The wordmark drawn in (src/styles/global.css, «The entrance»): the P's halves as strokes, then
+    «ier», then the dot lights up like a star. The same geometry and colours as `Logo`; only the
+    order in which it appears is animated. */
+export function LogoEntrance({ size = 64, className = 'block text-ink' }: { size?: number; className?: string }) {
+  const id = useId().replace(/:/g, '');
+  const { mark, wordmark } = LOGO;
+  return (
+    <svg
+      width={widthFor(wordmark.box, size)}
+      height={size}
+      viewBox={wordmark.box.join(' ')}
+      className={className}
+      role="img"
+      aria-label={BRAND.name}
+      focusable="false"
+    >
+      <defs>
+        <Aurora id={`${id}-p`} />
+        <Aurora id={`${id}-d`} box />
+      </defs>
+      <g fill="none" strokeWidth={mark.stroke} strokeLinecap="butt" strokeLinejoin="miter">
+        <path className="intro-p1" pathLength={1} d={mark.pA} stroke={`url(#${id}-p)`} />
+        <path className="intro-p2" pathLength={1} d={mark.pB} stroke="currentColor" />
+      </g>
+      <path className="intro-ier" d={wordmark.ier} fill="currentColor" />
+      <circle
+        className="intro-dot"
+        cx={wordmark.dot.cx}
+        cy={wordmark.dot.cy}
+        r={wordmark.dot.r}
+        fill={`url(#${id}-d)`}
+      />
+    </svg>
+  );
+}

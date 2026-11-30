@@ -29,6 +29,7 @@ const app = {
   usd: '${amount}',
   approx: '≈ {amount}',
   welcome: {
+    badge: 'USDC on Stellar, no network fees',
     title: 'Your soles, in digital dollars',
     lede: 'Buy and sell digital dollars with Yape, Plin or CCI, send to any @handle and pay by QR, in Peru and other countries.',
     features: [

@@ -33,7 +33,10 @@ const common: typeof es = {
     security: 'Security model',
     quickstart: 'Quick start',
     status: 'Made in Peru and Argentina for all of Latin America.',
+    stellar:
+      '“Stellar” is a trademark of the Stellar Development Foundation. All rights reserved. {brand} is independent software, not affiliated with, sponsored or endorsed by the Stellar Development Foundation.',
   },
+  stellar: 'Stellar',
   actions: {
     copy: 'Copy',
     copied: 'Copied',
