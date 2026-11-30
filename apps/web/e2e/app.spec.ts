@@ -1,7 +1,7 @@
 /* The payments app (/app) in a real browser, mock mode: sign in with SEP-10 and claim a handle,
    send to a handle, receive (payment link and SEP-7), scan a pasted payload, pay a shop's QR
    through a merchant, add money (buy), withdraw (sell), pay a charge from the balance, activate a
-   new wallet, and the profile. Spanish and English. */
+   new wallet, the profile, and the welcome itself. Spanish and English. */
 import { expect, test } from '@playwright/test';
 import { appSignIn, demoQr, expectNoHorizontalScroll, trackErrors } from '@e2e/helpers';
 
@@ -453,5 +453,22 @@ test("send to someone's CVU in Argentina: their name and account only, no ID ask
   await expect(page.getByRole('button', { name: /Comprobante de transferencia/ })).toBeVisible({
     timeout: 40_000,
   });
+  expect(errors).toEqual([]);
+});
+
+test('the welcome: Pier with Stellar, the pill, and the same two ways in (Spanish)', async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  await page.goto('/app?lang=es');
+  await expect(page.getByRole('heading', { level: 1, name: 'Tus soles, en dólares digitales' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Stellar' }).first()).toBeAttached();
+  await expect(page.getByText('USDC en Stellar, sin comisión de red').first()).toBeAttached();
+  await expectNoHorizontalScroll(page);
+  // A second visit in the same session finds it in place, with no entrance to wait for.
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Crear cuenta', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
+  await expect(page.getByLabel('Email')).toBeVisible();
   expect(errors).toEqual([]);
 });

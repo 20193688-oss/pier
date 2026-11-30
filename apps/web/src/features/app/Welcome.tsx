@@ -1,18 +1,23 @@
 /* Welcome, sign-up and sign-in. The welcome says what the app is for, lists what it does (send,
-   add money, pay by QR) as rows, and ends with two ways in (create an account, sign in); from a
-   tablet up the brand panel (the symbol in a glass lens) sits on the right. Each opens a plain page with the form (src/components/
-   wallet/SignIn.tsx). From a tablet up both are split in two: the aura with the slid P on the
-   left, the words and the way in on the right. The screen stays on the route the person was going
-   to, so after signing in they land there (a payment link opens the send screen). */
+   add money, pay by QR) as rows, and ends with two ways in (create an account, sign in). On a
+   phone it opens on a night scene: Pier's logo draws itself in with Stellar's beside it and the
+   pill «USDC on Stellar, no network fees», then a sheet slides up with the words and the way in
+   (once per visit, never with reduced motion). From a tablet up the logos and the pill head the
+   words, and the brand panel (the symbol in a glass lens) sits on the right. Each way in opens a
+   plain page with the form (src/components/wallet/SignIn.tsx), split in two from a tablet up. The
+   screen stays on the route the person was going to, so after signing in they land there (a
+   payment link opens the send screen). */
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { useI18n } from '@/i18n';
-import { Logo, LogoGlyph } from '@/components/ui/Logo';
+import { Logo, LogoEntrance, LogoGlyph } from '@/components/ui/Logo';
+import { StellarLogo } from '@/components/ui/StellarLogo';
 import { Icon } from '@/components/ui/Icon';
 import { SignIn, type AuthMode } from '@/components/wallet/SignIn';
 import { LangToggle, ThemeToggle } from '@/components/layout/SiteFrame';
 import { useSession } from '@/lib/session';
 import { useClearErrors } from '@/components/ui/Toast';
+import { playIntro } from '@/lib/intro';
 
 export default function Welcome() {
   const { expired } = useSession();
@@ -62,10 +67,43 @@ function Features() {
   );
 }
 
+/** Pier's logo and Stellar's, side by side: Pier first and larger, a hairline between them. On
+    the phone it draws itself in (`intro`). */
+function Lockup({ size, intro = false }: { size: number; intro?: boolean }) {
+  return (
+    <span className="flex items-center gap-3.5 text-ink">
+      {intro ? <LogoEntrance size={size} className="block" /> : <Logo size={size} className="block" />}
+      <span
+        className={`lockup-rule ${intro ? 'intro-rule' : ''}`}
+        style={{ height: Math.round(size * 0.65) }}
+        aria-hidden="true"
+      />
+      <span className={`flex ${intro ? 'intro-stellar' : ''}`}>
+        <StellarLogo height={Math.round(size * 0.37)} />
+      </span>
+    </span>
+  );
+}
+
+/** «USDC on Stellar, no network fees», the pill under the logos. */
+function Badge({ onPage = false, className = '' }: { onPage?: boolean; className?: string }) {
+  const { t } = useI18n();
+  return (
+    <p className={`night-pill ${onPage ? 'on-page' : ''} ${className}`}>
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 1l1.6 4.9H15l-4.2 3 1.6 4.9L8 10.8 3.6 13.8l1.6-4.9L1 5.9h5.4z" fill="currentColor" />
+      </svg>
+      {t.app.welcome.badge}
+    </p>
+  );
+}
+
 function Intro({ onMode }: { onMode: (m: AuthMode) => void }) {
   const { t } = useI18n();
   const w = t.app.welcome;
   const a = t.common.wallet;
+  // Decided once, on the first render: the welcome met again in the same visit is already in place.
+  const [intro] = useState(() => playIntro('welcome'));
   const buttons = (
     <>
       <button type="button" className="btn btn-ink btn-lg w-full" onClick={() => onMode('signup')}>
@@ -78,20 +116,21 @@ function Intro({ onMode }: { onMode: (m: AuthMode) => void }) {
   );
   return (
     <>
-      {/* From a tablet up: the words, what the app does and the way in, with the brand panel on
-          the right. */}
+      {/* From a tablet up: the logos, the words, what the app does and the way in, with the brand
+          panel on the right. */}
       <div className="hidden min-h-dvh md:grid md:grid-cols-[minmax(440px,1fr)_minmax(0,1fr)]">
         <div className="flex flex-col px-12 py-8 lg:px-16">
           <div className="flex items-center justify-between gap-1">
-            <Logo size={32} />
+            <Lockup size={32} />
             <span className="flex items-center gap-1">
               <LangToggle />
               <ThemeToggle />
             </span>
           </div>
-          <div className="flex max-w-[520px] flex-1 flex-col justify-center gap-8">
+          <div className="flex max-w-[520px] flex-1 flex-col justify-center-safe gap-8 py-8">
             <div>
-              <h1 className="display text-[clamp(2.4rem,4.4vw,3.5rem)]">{w.title}</h1>
+              <Badge onPage />
+              <h1 className="display mt-5 text-[clamp(2.4rem,4.4vw,3.5rem)]">{w.title}</h1>
               <p className="mt-4 text-[1.125rem] text-ink-2">{w.lede}</p>
             </div>
             <Features />
@@ -100,23 +139,59 @@ function Intro({ onMode }: { onMode: (m: AuthMode) => void }) {
         </div>
         <AuraPanel />
       </div>
-      {/* Phone: the logo and the toggles, the words, what the app does, the way in at the foot. */}
-      <div className="flex flex-1 flex-col px-5 pt-3 pb-[calc(20px+env(safe-area-inset-bottom,0px))] md:hidden">
-        <div className="flex items-center justify-between">
-          <Logo size={32} />
-          <span className="flex items-center gap-1">
-            <LangToggle />
-            <ThemeToggle />
-          </span>
+      {/* Phone: a night scene with the logos and the pill (drawn in the first time), then a sheet
+          slides up with the words, what the app does and the way in at the foot. */}
+      <div
+        className={`night-scene flex flex-1 flex-col overflow-hidden md:hidden ${intro ? '' : 'no-intro'}`}
+      >
+        <div className="tone-dark relative px-5 pt-3 pb-14 text-ink">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 390 300"
+            preserveAspectRatio="xMidYMid slice"
+            className="pointer-events-none absolute inset-0 size-full"
+          >
+            <g fill="#C4F5FF">
+              <circle className="twinkle" cx="40" cy="70" r="1.3" />
+              <circle className="twinkle" cx="110" cy="40" r="1" style={{ animationDelay: '1s' }} />
+              <circle className="twinkle" cx="330" cy="54" r="1.5" style={{ animationDelay: '2s' }} />
+              <circle className="twinkle" cx="24" cy="190" r="1.2" style={{ animationDelay: '1.6s' }} />
+            </g>
+            <polyline
+              className="intro-line"
+              pathLength={1}
+              points="250,262 286,236 316,258 350,228"
+              fill="none"
+              stroke="#5ED8FF"
+              strokeOpacity="0.7"
+            />
+            <g fill="#C4F5FF">
+              <circle cx="286" cy="236" r="2.2" />
+              <circle cx="316" cy="258" r="1.8" />
+              <circle cx="350" cy="228" r="2.4" />
+            </g>
+          </svg>
+          <div className="relative flex justify-end">
+            <span className="flex items-center gap-1">
+              <LangToggle />
+              <ThemeToggle />
+            </span>
+          </div>
+          <div className="intro-settle relative mt-10 flex flex-col items-center gap-4">
+            <Lockup size={52} intro />
+            <Badge className="intro-sheet-in" />
+          </div>
         </div>
-        <div className="mt-10">
-          <h1 className="display text-[clamp(2rem,10vw,2.6rem)]">{w.title}</h1>
-          <p className="mt-3 text-[1.0625rem] text-ink-2">{w.lede}</p>
+        <div className="intro-sheet relative -mt-7 flex flex-1 flex-col rounded-t-[28px] bg-paper px-5 pt-7 pb-[calc(20px+env(safe-area-inset-bottom,0px))]">
+          <div className="intro-sheet-in">
+            <h1 className="display text-[clamp(2rem,9vw,2.4rem)]">{w.title}</h1>
+            <p className="mt-3 text-[1.0625rem] text-ink-2">{w.lede}</p>
+          </div>
+          <div className="intro-sheet-in mt-6">
+            <Features />
+          </div>
+          <div className="intro-sheet-in mt-auto flex flex-col gap-2 pt-8">{buttons}</div>
         </div>
-        <div className="mt-8">
-          <Features />
-        </div>
-        <div className="mt-auto flex flex-col gap-2 pt-8">{buttons}</div>
       </div>
     </>
   );

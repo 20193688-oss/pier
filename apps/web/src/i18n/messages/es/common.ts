@@ -32,7 +32,10 @@ const common = {
     security: 'Modelo de seguridad',
     quickstart: 'Inicio rápido',
     status: 'Hecho en Perú y Argentina para toda América Latina.',
+    stellar:
+      '«Stellar» es una marca de la Stellar Development Foundation. Todos los derechos reservados. {brand} es software independiente, no afiliado, patrocinado ni respaldado por la Stellar Development Foundation.',
   },
+  stellar: 'Stellar',
   actions: {
     copy: 'Copiar',
     copied: 'Copiado',

@@ -6,7 +6,8 @@ const landing = {
   eyebrow: 'USDC en Stellar, sin comisión de red',
   hero: {
     title: 'De soles a dólares digitales, con Yape',
-    body: 'En Perú todavía no hay una rampa de Stellar para soles: pasar de soles a dólares digitales depende de exchanges extranjeros. Aquí pagas con Yape, Plin o CCI, un cambista con historial te envía USDC y el dinero queda en un contrato hasta que se confirma. También envías y pagas con QR en otros países.',
+    why: 'En Perú todavía no hay una rampa de Stellar para soles: pasar de soles a dólares digitales depende de exchanges extranjeros.',
+    body: 'Aquí pagas con Yape, Plin o CCI, un cambista con historial te envía USDC y el dinero queda en un contrato hasta que se confirma. También envías y pagas con QR en otros países.',
     open: 'Crear cuenta',
     merchant: 'Soy cambista',
     rails:
@@ -14,30 +15,21 @@ const landing = {
   },
   slip: {
     caption: 'Así se ve una orden: el monto exacto, la cuenta y el tiempo que te queda.',
-    order: 'Orden de compra',
-    transfer: 'Transfiere exactamente',
-    to: 'A esta cuenta',
-    holder: 'Titular',
-    account: 'Cuenta',
-    receive: 'Recibes',
-    left: 'Tiempo para pagar',
     locked: 'Bloqueado en el contrato hasta que el cambista confirma',
-    button: 'Ya transferí',
   },
-  frame: {
-    url: '{brand} · Agregar dinero',
-    wallet: 'Mi billetera',
-    steps: ['Monto', 'Pago', 'Listo'],
-    context: 'Compra por transferencia a {merchant}',
-    price: 'Precio',
-    priceValue: '{price} por USDC',
-    back: 'Atrás',
+  shots: {
+    home: 'La pantalla de inicio de la app de {brand}',
+    amount: 'La app de {brand}: escribes el monto y ves cuánto recibes',
+    order: 'La app de {brand}: la orden con el monto exacto y la cuenta del cambista',
+    done: 'La app de {brand}: la orden completada y los USDC en tu wallet',
+    activity: 'La app de {brand}: tu actividad',
+    offers: 'El panel de {brand} para cambistas: tus ofertas',
+    charges: 'El panel de {brand} para empresas: tus cobros',
   },
   how: {
     title: 'Cómo funciona una compra',
     lede: 'Sin libro de anuncios ni regateo: escribes un monto y el mercado elige al cambista.',
     stepLabel: 'Paso {n}',
-    ui: { pay: 'Pagas', with: 'Pagas con', method: 'Yape', received: 'Recibiste' },
     steps: [
       {
         title: 'Escribe el monto',
@@ -76,7 +68,7 @@ const landing = {
       },
     ],
     cta: 'Abrir la app',
-    pick: { title: '¿Qué quieres hacer?', url: '{brand} · Inicio' },
+    pick: { title: '¿Qué quieres hacer?' },
   },
   trust: {
     title: 'Cómo se protege cada pago',
