@@ -1,11 +1,12 @@
-/* The home page. It opens on a night scene: Pier's logo draws itself in, Stellar's slides in beside
-   it (the market runs on Stellar), and the page rises with the product's own screens, an order
-   in the app beside the title. Then why it exists (no Stellar ramp for soles in Peru), how a
-   purchase works (each step on the app screen it happens on), the payments app (what you can
-   do, as the app's own picker), how each payment is protected, merchants (their offers in the
-   dashboard), businesses and developers (their charges and a charge created through the API), the
-   questions people ask first, and the way in. The screens are captures of the demo
-   (public/landing/<lang>/), in the reader's language. */
+/* The home page. It opens on a night scene, in either theme: Pier's logo draws itself in, Stellar's
+   slides in beside it (the market runs on Stellar), and the page rises with the product's own
+   screens, an order in the app beside the title. The rest follows the reader's theme: why it
+   exists, on a Marea band (no Stellar ramp for soles in Peru), how a purchase works (each step on
+   the app screen it happens on), the payments app (what you can do, as the app's own picker), how
+   each payment is protected, merchants (their offers in the dashboard), businesses and developers
+   (their charges and a charge created through the API), the questions people ask first, and the
+   way in. The screens are captures of the demo (public/landing/<lang>/), in the reader's
+   language. */
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { fmt, useDocumentMeta, useI18n } from '@/i18n';
@@ -45,10 +46,10 @@ function Phone({
 function Browser({ shot, className = '' }: { shot: 'offers' | 'charges'; className?: string }) {
   const { t, lang } = useI18n();
   return (
-    <div className={`night-frame min-w-0 ${className}`}>
-      <div className="flex gap-2 border-b border-[rgb(201_214_255/0.12)] px-4 py-2.5" aria-hidden="true">
+    <div className={`shot-frame min-w-0 ${className}`}>
+      <div className="flex gap-2 border-b border-line px-4 py-2.5" aria-hidden="true">
         {[0, 1, 2].map((i) => (
-          <span key={i} className="size-2.5 rounded-full bg-[rgb(201_214_255/0.3)]" />
+          <span key={i} className="size-2.5 rounded-full bg-[var(--line-2)]" />
         ))}
       </div>
       <img
@@ -175,22 +176,22 @@ function AppPicker() {
   const a = t.landing.app;
   return (
     <div className="phone w-[19rem] max-w-full">
-      <div className="phone-screen flex flex-col gap-4 bg-[linear-gradient(180deg,#0d1640,#0a1230)] px-4 py-6">
-        <h3 className="text-[1.3rem] text-white">{a.pick.title}</h3>
+      <div className="phone-screen flex flex-col gap-4 bg-[var(--page)] px-4 py-6">
+        <h3 className="text-[1.3rem]">{a.pick.title}</h3>
         <ul className="flex flex-col gap-2.5" role="list">
           {a.points.map((p, i) => (
             <li
               key={p.title}
-              className="flex items-center gap-3 rounded-[16px] border border-[rgb(201_214_255/0.14)] bg-[rgb(255_255_255/0.03)] p-3"
+              className="flex items-center gap-3 rounded-[16px] border border-line bg-sheet p-3"
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[rgb(94_216_255/0.1)] text-[#C4F5FF]">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-well text-[var(--primary)]">
                 <Icon name={APP_ICONS[i] ?? 'send'} size={17} />
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <b className="text-[0.875rem] font-semibold text-white">{p.title}</b>
-                <span className="text-[0.75rem] leading-snug text-[#A9B8E6]">{p.body}</span>
+                <b className="text-[0.875rem] font-semibold">{p.title}</b>
+                <span className="text-[0.75rem] leading-snug text-ink-3">{p.body}</span>
               </span>
-              <Icon name="chevronRight" size={16} className="shrink-0 text-[#8FA6E6]" />
+              <Icon name="chevronRight" size={16} className="shrink-0 text-ink-3" />
             </li>
           ))}
         </ul>
@@ -281,7 +282,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section aria-labelledby="app-h" className="tone-dark night-deep overflow-hidden text-ink">
+      <section aria-labelledby="app-h" className="rule-top overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 sm:px-8 md:py-28 lg:grid-cols-2">
           <div className="flex flex-col items-start gap-6">
             <Heading id="app-h" title={l.app.title} lede={l.app.body} />
@@ -318,7 +319,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <div className="tone-dark night-deep overflow-hidden text-ink">
+      <div className="rule-top overflow-hidden">
         <section id="merchants" aria-labelledby="merchants-h" className="scroll-mt-20">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-20 pb-12 sm:px-8 md:pt-28 lg:grid-cols-[5fr_7fr]">
             <div className="flex flex-col items-start gap-6">
@@ -326,7 +327,7 @@ export default function LandingPage() {
               <ul className="flex flex-col gap-3" role="list">
                 {l.merchants.points.map((p) => (
                   <li key={p} className="flex gap-3 text-[0.9375rem] text-ink-2">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#2F54FF] text-white">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
                       <Icon name="check" size={12} strokeWidth={3} />
                     </span>
                     {p}
@@ -353,14 +354,14 @@ export default function LandingPage() {
                   </div>
                 ))}
               </dl>
-              <Link to="/docs" className="btn btn-line btn-lg">
+              <Link to="/docs" className="btn btn-soft btn-lg">
                 {l.business.cta}
               </Link>
             </div>
             <div className="relative min-w-0 lg:order-1 lg:pb-40">
               <Browser shot="charges" />
-              <figure className="night-frame mt-5 min-w-0 lg:absolute lg:right-[-1rem] lg:bottom-0 lg:mt-0 lg:w-[27rem]">
-                <figcaption className="flex items-center gap-2 border-b border-[rgb(201_214_255/0.12)] px-4 py-2.5 text-[0.8125rem]">
+              <figure className="shot-frame mt-5 min-w-0 lg:absolute lg:right-[-1rem] lg:bottom-0 lg:mt-0 lg:w-[27rem]">
+                <figcaption className="flex items-center gap-2 border-b border-line bg-well px-4 py-2.5 text-[0.8125rem]">
                   <span className="rounded-[6px] bg-ok-soft px-1.5 py-0.5 font-mono text-[0.75rem] font-semibold text-ok">
                     POST
                   </span>
@@ -381,7 +382,7 @@ export default function LandingPage() {
     "description": "Pedido #1042"
   }'`}</code>
                 </pre>
-                <p className="border-t border-[rgb(201_214_255/0.12)] px-4 py-2 text-[0.75rem] font-medium text-ink-3">
+                <p className="border-t border-line bg-well px-4 py-2 text-[0.75rem] font-medium text-ink-3">
                   {l.business.response}
                 </p>
                 <pre className="overflow-x-auto px-4 py-3 text-[0.75rem] leading-relaxed text-ink-2">
@@ -394,7 +395,7 @@ export default function LandingPage() {
         </section>
       </div>
 
-      <section aria-labelledby="faq-h">
+      <section aria-labelledby="faq-h" className="rule-top">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:px-8 md:py-28 lg:grid-cols-[1fr_1.6fr]">
           <Heading id="faq-h" title={l.faq.title} size="md" />
           <div className="flex flex-col border-t border-line">
@@ -414,20 +415,22 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section aria-labelledby="closing-h" className="tone-dark night-close text-ink">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-6 py-24 text-center sm:px-8">
-          <Logo size={44} />
-          <h2 id="closing-h" className="mt-2 text-[clamp(2rem,4.2vw,3.1rem)] leading-[1.08]">
-            {l.closing.title}
-          </h2>
-          <p className="max-w-[34rem] text-[1.0625rem] text-ink-2">{l.closing.body}</p>
-          <div className="mt-2 flex flex-wrap justify-center gap-3">
-            <Link to="/app" className="btn btn-ink btn-lg">
-              {l.hero.open}
-            </Link>
-            <Link to="/docs" className="btn btn-line btn-lg">
-              {l.business.cta}
-            </Link>
+      <section aria-labelledby="closing-h" className="rule-top">
+        <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 md:py-24">
+          <div className="flex flex-col items-center gap-5 rounded-[24px] border border-line bg-sheet bg-[radial-gradient(70%_120%_at_50%_0%,rgb(94_216_255/0.18),transparent_70%)] px-6 py-16 text-center shadow-[var(--shadow-sheet)]">
+            <Logo size={44} />
+            <h2 id="closing-h" className="mt-2 text-[clamp(2rem,4.2vw,3.1rem)] leading-[1.08]">
+              {l.closing.title}
+            </h2>
+            <p className="max-w-[34rem] text-[1.0625rem] text-ink-2">{l.closing.body}</p>
+            <div className="mt-2 flex flex-wrap justify-center gap-3">
+              <Link to="/app" className="btn btn-ink btn-lg">
+                {l.hero.open}
+              </Link>
+              <Link to="/docs" className="btn btn-soft btn-lg">
+                {l.business.cta}
+              </Link>
+            </div>
           </div>
         </div>
       </section>

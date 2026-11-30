@@ -451,10 +451,11 @@ offered to liquidity merchants.
   on a pale page (Abismo surfaces on dark), hairline rules between sections, guide lines on the
   content's edges (`.site-guides`, from 1160px), regular-weight titles, Cobalto pills with a soft
   grey secondary (`.btn-soft`). The landing (redesigned 2026-11-30, texts unchanged, only
-  reordered) sets night scenes between the clean sections: an entrance where Pier's logo draws
-  itself in and Stellar's slides in beside it, then the hero with an order in the app; the «why»
-  band; each purchase step on its app screen; the app's «¿Qué quieres hacer?» picker in a phone;
-  the dashboard's Offers and Charges in browser frames with the API request and response. The
+  reordered) opens on a night scene in either theme: an entrance where Pier's logo draws itself
+  in and Stellar's slides in beside it, then the hero with an order in the app. The rest follows
+  the reader's theme: the «why» on a Marea band; each purchase step on its app screen; the app's
+  «¿Qué quieres hacer?» picker in a phone; the dashboard's Offers and Charges in browser frames
+  with the API request and response. The
   screens are captures of the demo in `apps/web/public/landing/<es|en>/` (webp; retake them when
   those screens change).
 - Stellar's logo (`components/ui/StellarLogo.tsx`, the official SVG from `@stellar/design-system`,

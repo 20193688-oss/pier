@@ -905,8 +905,8 @@
 
 /* The public site (landing, docs): clean. Solid white surfaces on a pale page, hairline rules,
    guide lines along the content's edges, regular-weight titles, Cobalto pills with a soft grey
-   secondary; the landing sets night scenes between them, with the product's own screens in phone
-   and browser frames. The payments app keeps its glass; `.site-clean` (the public layout) swaps
+   secondary. The landing opens on a night scene and shows the product's own screens in phone and
+   browser frames. The payments app keeps its glass; `.site-clean` (the public layout) swaps
    the tokens back to flat surfaces. */
 .site-clean {
   --page: #f8faff;
@@ -1195,8 +1195,9 @@
   }
 }
 
-/* The landing (src/features/landing/LandingPage.tsx) and the app's welcome: the night scenes, the
-   product's screens in phone and browser frames, and the one entrance they play. The entrance
+/* The landing (src/features/landing/LandingPage.tsx) and the app's welcome: the night scene they
+   open on (in either theme), the product's screens in phone and browser frames, and the one
+   entrance they play. The entrance
    draws Pier's P, lights the dot's star, grows the hairline and slides Stellar's logo in as a
    whole (never redrawn), then lets the page rise. It plays once per visit and never with reduced
    motion. */
@@ -1206,16 +1207,8 @@
       radial-gradient(55% 45% at 75% 95%, rgb(47 84 255 / 0.6), transparent 70%),
       linear-gradient(180deg, #070b1f 0%, #0a1230 28%, #0d1a4a 56%, #12309e 100%);
   }
-  .night-deep {
-    background: #070b1f;
-  }
   .night-band {
     background: #12309e;
-  }
-  .night-close {
-    background:
-      radial-gradient(60% 70% at 50% 100%, rgb(94 216 255 / 0.35), transparent 70%),
-      linear-gradient(180deg, #0d1a4a 0%, #12309e 100%);
   }
   /* The pill over the hero's title. */
   .night-pill {
@@ -1279,15 +1272,15 @@
   .phone-stage > .phone {
     width: 15rem;
   }
-  .night-frame {
+  /* A browser window holding one of the dashboard's screens (or the API's request). */
+  .shot-frame {
     overflow: hidden;
+    border: 1px solid var(--line);
     border-radius: 16px;
-    background: #0b1029;
-    box-shadow:
-      0 0 0 1px rgb(201 214 255 / 0.16),
-      0 40px 80px -36px rgb(3 8 30 / 0.9);
+    background: var(--sheet);
+    box-shadow: var(--shadow-float);
   }
-  .night-frame > img {
+  .shot-frame > img {
     display: block;
     width: 100%;
     height: auto;
