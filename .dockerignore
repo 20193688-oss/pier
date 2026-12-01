@@ -1,0 +1,15 @@
+# Kept out of every image build (deploy/*/Dockerfile copies the repository).
+.git
+**/node_modules
+**/dist
+**/coverage
+**/test-results
+**/playwright-report
+.dev-stack
+.env
+**/.env
+**/.env.*
+!**/.env.example
+*.secrets.json
+.secrets
+packages/contracts/target

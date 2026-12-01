@@ -149,6 +149,13 @@ npm run dev:mock -w @pier/web        # the whole web with no backend (demo walle
   merchant on the dashboard's (`personaForEmail` in `apps/web/src/lib/mock/wallet.ts`).
 - To try a shop QR, paste an EMV payload in the app's scan screen (the tests in
   `packages/payment-qr/test` show how to build one with a valid CRC).
+- **Public demo (2026-11-30):** `deploy/web-demo/Dockerfile` builds the web with the in-browser
+  mock API (`VITE_MOCK=1`, sample data, no real money) and serves it with Caddy on `$PORT`
+  (`deploy/web-demo/Caddyfile`). The pages carry no demo notice (the team's choice); the README
+  says the deployed app is a demo. On Railway: a service from the repo with
+  `RAILWAY_DOCKERFILE_PATH=deploy/web-demo/Dockerfile`. It needs no API, database, keys or Pollar.
+  The full market on testnet is a separate deployment (API, Postgres, the web behind one origin,
+  the merchant bots), not built yet.
 - A phone cannot use the local stack: the camera, the service worker and installing need HTTPS,
   so phone testing waits for a deployment (the owner's VPS, never a tunnel).
 
