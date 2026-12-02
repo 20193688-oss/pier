@@ -46,7 +46,7 @@ con historial. No hay libro de anuncios ni regateo.
 ## Demo
 
 - **Video (máx. 3 min):** _pendiente_
-- **App desplegada:** _pendiente_
+- **App desplegada (demo):** https://pierweb-production.up.railway.app. Es la web completa (landing, app de pagos en `/app`, panel en `/dashboard` y documentación en `/docs`) con datos de ejemplo en soles, sin backend: entra con cualquier email y cualquier código de 6 dígitos. Aquí no se mueve dinero ni se firma nada en Stellar; el mercado funcionando en testnet se ve en el video.
 - **Modo demo local** (sin backend, datos de ejemplo en soles): `npm run dev:mock -w @pier/web`
 
 ## Stellar testnet
