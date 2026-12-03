@@ -197,6 +197,9 @@ npm run test:e2e -w @pier/web     # flujos completos en navegador (Playwright, m
 - **Código de terceros:** librerías de código abierto declaradas en cada `package.json` y
   `Cargo.toml` (entre otras: `soroban-sdk`, `@stellar/stellar-sdk`, NestJS, Prisma, React, Vite,
   Tailwind CSS, Pollar).
+- **Código propio previo:** antes de la buildathon (14-nov-2026), Emanuel Guzmán había empezado un
+  prototipo del mercado P2P en otro repositorio, que no se usó tal cual. Este repositorio se creó el
+  19-nov y todo su historial corresponde al periodo de la buildathon.
 - **Inspiración de diseño:** referencias de Dribbble usadas solo como inspiración visual:
   [Stablecoin Wallet App — OneDosh Redesign Concept](https://dribbble.com/shots/27822709-Stablecoin-Wallet-App-OneDosh-Redesign-Concept)
   y [Crypto Stablecoin Ramp in Mercury](https://dribbble.com/shots/26635558-Crypto-Stablecoin-Ramp-in-Mercury).
