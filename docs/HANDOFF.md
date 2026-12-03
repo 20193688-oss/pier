@@ -511,8 +511,11 @@ offered to liquidity merchants.
    (`VITE_POLLAR_PUBLISHABLE_KEY`), allowed origins (`http://localhost:3100`, `:3000` and
    production), email OTP + Google, signing rules allowlisting only the market contract's user
    functions, the USDC/TUSD SAC `transfer`, classic `payment` / `change_trust` of those assets and
-   SEP-10 for our home domain; a prompt-style confirmation policy; Pollar's own fee sponsorship
-   off (our API sponsors). Checklist in `apps/web/README.md`.
+   SEP-10 for our home domain; signature confirmation off ("Never ask", 2026-12-02: Pier's review
+   screen and `tx-verify` are the confirmation; Pollar's prompt showed no details, only in
+   English); Pier signs with `skipSponsorship` (our API fee-bumps). The team's testnet app exists
+   since 2026-12-02 (wallets at login on Stellar, XLM and USDC enabled). Checklist in
+   `apps/web/README.md`.
 2. **The new product name** (one constant per workspace, then the `@pier/*` scope, repo and
    domain).
 3. Protocol fee value (contract cap 3%).

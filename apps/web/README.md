@@ -84,8 +84,15 @@ Use a Pollar app created for this product, never another company's app.
 1. Create the app in the Pollar dashboard and copy its **publishable key** into
    `VITE_POLLAR_PUBLISHABLE_KEY` (one app per tier is simplest: a testnet app for test builds, a
    mainnet app for live builds).
-2. **Allowed origins**: `http://localhost:3000` (development) and every production origin of the
-   web app.
+2. **Allowed origins and redirect URIs** (Developers → Websites): `http://localhost:3000` (mock and
+   development), `http://localhost:3100` (`npm run dev:stack`) and every production origin of the
+   web app. Google sign-in returns to the page's own origin, so without redirect URIs it fails with
+   `APPLICATION_HAS_NO_REDIRECT_URIS`.
+   **Wallets** (Home → Features): on, with the **Stellar** chain enabled and wallet creation **At
+   login**; off, Pollar only signs people in and the sign-in ends in "no wallet". **Tokens**
+   (Wallets → Tokens): XLM and Circle's USDC (testnet issuer
+   `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`); a token not listed there makes
+   Pollar refuse to sign (`403 TX_SIGN_FAILED`, "Asset USDC … is not enabled").
 3. **Login methods**: email (OTP) and Google; external wallets (Freighter, Albedo) for the
    dashboard. Custody: Pollar's wallet service in test, Turnkey (co-signed or self-custody) in
    live.
@@ -94,9 +101,12 @@ Use a Pollar app created for this product, never another company's app.
    `deposit`, `withdraw`, `set_matcher`, `set_operator`), the USDC (and dev TUSD) Stellar Asset
    Contracts' `transfer`, classic `payment` and `change_trust` of those assets, and SEP-10
    challenges for this app's home domain.
-5. **Signature confirmation policy**: ask the person to confirm every transaction (Pollar's
-   `prompt` confirmation), and turn off Pollar's own fee sponsorship for this app (the API
-   fee-bumps).
+5. **Signature confirmation** (Wallets → Settings): **Never ask** (decided 2026-12-02). Pier's own
+   review screen is the confirmation: it shows what is signed before the button, and
+   `src/lib/p2p/tx-verify.ts` pins every field before the wallet signs. Pollar's prompt showed no
+   transaction details and only in English, so it added a step without adding information. Fees:
+   Pier signs with `skipSponsorship`, so the API's fee bump pays; Pollar's sponsorship covers the
+   reserves of the wallets it creates.
 
 ## Security model in the browser
 
