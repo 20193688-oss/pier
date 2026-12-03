@@ -51,14 +51,20 @@ con historial. No hay libro de anuncios ni regateo.
 
 ## Stellar testnet
 
-| Qué                       | Dirección                                                  | Explorador                                                                                                                  |
-| ------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Contrato `P2PMarket`      | `CAM26PWR372POJ43R3OGU5JZM2YLOEOGMKDW7P7YTPAMFAH4VQ2F57A5` | [stellar.expert](https://stellar.expert/explorer/testnet/contract/CAM26PWR372POJ43R3OGU5JZM2YLOEOGMKDW7P7YTPAMFAH4VQ2F57A5) |
-| Sponsor (paga comisiones) | `GBRF3NAEZXRSDYHWPX2ERKRFYFGGYA5SIWP7R5HFYY4VKQHLJZJHO27A` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GBRF3NAEZXRSDYHWPX2ERKRFYFGGYA5SIWP7R5HFYY4VKQHLJZJHO27A)  |
-| Cambista de prueba 1      | `GB5GXDFHZEUMSID7OZ6OVDROLQZKZ2Q7RQKUTKAGO52XMS5ITO3SE6UX` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GB5GXDFHZEUMSID7OZ6OVDROLQZKZ2Q7RQKUTKAGO52XMS5ITO3SE6UX)  |
-| Cambista de prueba 2      | `GC3VG5NT3W4Y3BU6OEGWO3T7A6SG42YJLXBX3PNX4Z2D2CPR6OBNOPE3` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GC3VG5NT3W4Y3BU6OEGWO3T7A6SG42YJLXBX3PNX4Z2D2CPR6OBNOPE3)  |
+| Qué                            | Dirección                                                  | Explorador                                                                                                                  |
+| ------------------------------ | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Contrato `P2PMarket`           | `CDBJ5Q7PY5AK4PZIESJH2WTSQNXH4KTV73F2USCMFEASJEMUCSNLVUB5` | [stellar.expert](https://stellar.expert/explorer/testnet/contract/CDBJ5Q7PY5AK4PZIESJH2WTSQNXH4KTV73F2USCMFEASJEMUCSNLVUB5) |
+| Owner (administra el contrato) | `GBQFZXLPDB2MZGSD6LCW2BCW6THJ2EISCUMJZLSUAGJXWCK4QSCSDXUW` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GBQFZXLPDB2MZGSD6LCW2BCW6THJ2EISCUMJZLSUAGJXWCK4QSCSDXUW)  |
+| Sponsor (paga comisiones)      | `GDDQ264ZUALJXD2UPKXO3U3ULJXI34HZ7CTNIQT2AIIMYQHWJGG7DCJV` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GDDQ264ZUALJXD2UPKXO3U3ULJXI34HZ7CTNIQT2AIIMYQHWJGG7DCJV)  |
+| Cambista Pampa Cambio          | `GBQBCONSXAMUAP2Q5RU6PCZUQURK2TAORKHXFJXPNUHGYS4JMMAAG6I4` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GBQBCONSXAMUAP2Q5RU6PCZUQURK2TAORKHXFJXPNUHGYS4JMMAAG6I4)  |
+| Cambista Andes Cambio (bot)    | `GAMCZU7OXTXKTFELUHBCHPZZ2IMDE7AORYTOHONHJWYRDJ54KTIXHUFK` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GAMCZU7OXTXKTFELUHBCHPZZ2IMDE7AORYTOHONHJWYRDJ54KTIXHUFK)  |
+| Cambista Pampa Pagos (bot)     | `GBV2ITHGNTFTNJJBV4DKOBMYLMH4JQCTEBIIWK3WVQU7NXECWD2IO6CG` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GBV2ITHGNTFTNJJBV4DKOBMYLMH4JQCTEBIIWK3WVQU7NXECWD2IO6CG)  |
+| Cambista Río Express (bot)     | `GAYHEQ7XCBOOKX3JRXLBYUI2L2BKZSNUXZPYSEJLOUN4ZXFGUQ2Y27T7` | [stellar.expert](https://stellar.expert/explorer/testnet/account/GAYHEQ7XCBOOKX3JRXLBYUI2L2BKZSNUXZPYSEJLOUN4ZXFGUQ2Y27T7)  |
 
-Activos del mercado en testnet: USDC de Circle y XLM.
+Activos del mercado en testnet: USDC de Circle (emisor
+`GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`) y XLM. Mercado desplegado el
+2-dic-2026 con `npm run dev:stack -- --testnet`: cuentas y contrato nuevos del equipo; los tres
+cambistas con «(bot)» aceptan y liberan órdenes solos.
 
 ## Arquitectura
 
@@ -140,7 +146,9 @@ Pier funciona hoy en Stellar testnet, sin dinero real. Antes de operar en la red
   gestionarlas.
 - **Confirmación de pagos.** La confirmación de los pagos por Yape, Plin o CCI es manual: la hace
   quien recibe los soles, con comprobante en el chat de la orden.
-- **Despliegue público** de la app y la API, y prueba completa del inicio de sesión con Pollar.
+- **Despliegue público del mercado completo.** Hoy el mercado en testnet (API, base de datos, bots y
+  web con inicio de sesión real por Pollar) corre con `npm run dev:stack -- --testnet`; la web
+  publicada es la demo con datos de ejemplo.
 
 ## Cómo ejecutarlo
 
