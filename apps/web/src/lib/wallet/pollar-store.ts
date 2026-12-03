@@ -13,6 +13,10 @@ export interface PollarApi {
   wallet: StellarWallet | null;
   /* Signed in to Pollar with a wallet this app cannot use (a passkey smart wallet). */
   unsupported: boolean;
+  /* Pollar is still creating the wallet's Stellar account (and its USDC trustline, when the
+     Pollar app enables USDC for every wallet): a few seconds after a first sign-in. Pollar refuses
+     every signature until then. */
+  preparing: boolean;
   /** Email login, step 1: Pollar sends a code to `email`. */
   sendEmailCode(email: string): Promise<void>;
   /** Email login, step 2: the code; resolves once Pollar signed the person in. */

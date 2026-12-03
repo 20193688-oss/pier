@@ -106,6 +106,7 @@ const common: typeof es = {
     reconnect: 'To sign, sign in again with your wallet.',
     rejected: 'You cancelled in the wallet. Nothing was sent.',
     failed: 'The wallet could not complete the request. Try again.',
+    notReady: 'Your account is still being set up. Try again in a few seconds.',
     pending: 'This wallet needs approval from your other device. Approve it there and try again.',
     unsupported: 'This wallet cannot sign here. Sign in with email or Google.',
     mismatch: 'The wallet returned something other than what was asked. Nothing was sent.',

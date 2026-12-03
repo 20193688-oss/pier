@@ -11,9 +11,14 @@
    - A passkey smart wallet (a C address) cannot sign SEP-10 or classic transactions: it is
      reported as unsupported, never used. */
 import '@pollar/react/styles.css';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PollarProvider, usePollar } from '@pollar/react';
-import { PollarClient, type AuthState } from '@pollar/core';
+import {
+  PollarClient,
+  isWalletNotReady,
+  type AuthState,
+  type WalletProvisioning,
+} from '@pollar/core';
 import { PASSPHRASES } from '@/lib/stellar/network';
 import { publishPollar, type ExternalWalletId } from '@/lib/wallet/pollar-store';
 import { WalletError, type StellarWallet } from '@/lib/wallet/types';
@@ -91,6 +96,8 @@ function pollarWallet(
       const r = await client.signTx(xdr, { skipSponsorship: true });
       if (r.status === 'signed') return r.signedXdr;
       if (r.status === 'cosign_pending') throw new WalletError('pending');
+      // Pollar is still creating this wallet's account: a wait, not a failure.
+      if (isWalletNotReady(r)) throw new WalletError('failed', 'not_ready');
       throw new WalletError(
         /reject|denied|cancel/i.test(`${r.code ?? ''} ${r.details ?? ''}`) ? 'rejected' : 'failed',
         r.code,
@@ -119,6 +126,10 @@ function Controller({ network }: { network: Network }) {
   const info = p.isAuthenticated && p.verified ? p.wallet : null;
   const unsupported = !!info && info.custody === 'smart';
   const { logout, openRecoveryModal, recovery, configStatus } = p;
+  // Pollar's account provisioning for this wallet (replayed on subscribe, then on each change).
+  const [provisioning, setProvisioning] = useState<WalletProvisioning | null>(null);
+  useEffect(() => client.onWalletStateChange(setProvisioning), [client]);
+  const preparing = !!info && provisioning === 'CREATING';
   const address = info?.address ?? null;
   const label = info
     ? info.custody === 'external'
@@ -145,6 +156,7 @@ function Controller({ network }: { network: Network }) {
       ready: configStatus === 'ready',
       wallet,
       unsupported,
+      preparing,
       async sendEmailCode(email) {
         const started = waitFor(client, (s) => s.step === 'entering_email');
         client.beginEmailLogin();
@@ -171,7 +183,7 @@ function Controller({ network }: { network: Network }) {
       cancel: () => client.cancelLogin(),
       logout: async () => logout(),
     });
-  }, [client, wallet, unsupported, configStatus, logout]);
+  }, [client, wallet, unsupported, preparing, configStatus, logout]);
   useEffect(() => () => publishPollar(null), []);
   return null;
 }

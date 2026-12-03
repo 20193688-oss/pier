@@ -92,6 +92,7 @@ const app = {
     cta: 'Activate account',
     step: 'Activate USDC in your wallet',
     done: 'Your wallet is ready to receive USDC.',
+    preparing: 'We are getting your account ready. It takes a few seconds.',
   },
   scan: {
     title: 'Scan',
