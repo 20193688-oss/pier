@@ -229,6 +229,10 @@ export function ActivityList({
 }
 
 /** The wallet's sponsored activation (a missing account or trustline): one signature, free. */
+/** How long a Pollar wallet's activation card waits for Pollar's own set-up before offering
+    Pier's (Pollar takes a few seconds; see ActivationCard). */
+const POLLAR_SETUP_WAIT_MS = 20_000;
+
 export function ActivationCard() {
   const { t } = useI18n();
   const a = t.app.activate;
@@ -236,12 +240,24 @@ export function ActivationCard() {
   const { session } = useSession();
   const toast = useToast();
   const [done, setDone] = useState(false);
-  // A wallet Pollar is still creating: Pollar adds the account (and USDC, when its app enables it
-  // for every wallet) by itself in a few seconds, and refuses any signature until then. Wait, then
-  // read the balances again: the card goes away if nothing is left to do.
+  // A Pollar wallet: with USDC enabled for every wallet, Pollar creates the account and opens USDC
+  // by itself in the seconds after the first sign-in, and a signature asked in that window fails.
+  // So for a short while the card waits: it says the account is being prepared and reads the
+  // balances again every few seconds (the card goes away once nothing is left to do). After that,
+  // or for a wallet Pollar does not set up, the button: Pier sponsors what is missing.
   const pollar = usePollarApi();
-  const preparing =
-    !!pollar?.preparing && !!session && pollar.wallet?.address === session.address;
+  const isPollar = !!pollar?.wallet && !!session && pollar.wallet.address === session.address;
+  const [waitUntil] = useState(() => Date.now() + POLLAR_SETUP_WAIT_MS);
+  const [, tick] = useState(0);
+  const preparing = isPollar && (pollar.preparing || Date.now() < waitUntil);
+  useEffect(() => {
+    if (!preparing) return;
+    const id = setInterval(() => {
+      refresh();
+      tick((x) => x + 1);
+    }, 3000);
+    return () => clearInterval(id);
+  }, [preparing, refresh]);
   const wasPreparing = useRef(false);
   useEffect(() => {
     if (preparing) wasPreparing.current = true;
@@ -290,6 +306,11 @@ export function ActivationCard() {
           setDone(true);
           toast(a.done);
           refresh();
+        }}
+        // A wallet that was being set up meanwhile has nothing left to activate: read again.
+        onFail={() => {
+          refresh();
+          setTimeout(refresh, 4000);
         }}
       />
     </section>

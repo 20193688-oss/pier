@@ -98,6 +98,8 @@ function pollarWallet(
       if (r.status === 'cosign_pending') throw new WalletError('pending');
       // Pollar is still creating this wallet's account: a wait, not a failure.
       if (isWalletNotReady(r)) throw new WalletError('failed', 'not_ready');
+      // Pollar's reason, for whoever reads the console (the person sees the generic line).
+      console.warn('[pollar] signTx refused', r.code ?? '', r.message ?? '', r.details ?? '');
       throw new WalletError(
         /reject|denied|cancel/i.test(`${r.code ?? ''} ${r.details ?? ''}`) ? 'rejected' : 'failed',
         r.code,

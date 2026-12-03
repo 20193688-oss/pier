@@ -78,6 +78,7 @@ export function SignFlow({
   onDone,
   startLabel,
   onError,
+  onFail,
   sponsored = true,
   allowConnect = false,
 }: {
@@ -90,6 +91,8 @@ export function SignFlow({
   onDone: (hashes: string[]) => void;
   startLabel?: string;
   onError?: (e: unknown) => void;
+  /* Any failure, the wallet's included (onError hears only the API's). */
+  onFail?: (e: unknown) => void;
   /* Whether the API pays the network fee (the market's `sponsor.enabled`). */
   sponsored?: boolean;
   /* Offer to sign in when no wallet is at hand (the dashboard); the app blocks instead. */
@@ -177,6 +180,7 @@ export function SignFlow({
       setProgress('');
       setError(signError(t.common, e));
       if (e instanceof ApiError) onError?.(e);
+      onFail?.(e);
     } finally {
       running.current = false;
       setBusy(false);
