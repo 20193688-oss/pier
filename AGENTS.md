@@ -60,16 +60,17 @@ keys) are part of the API contract.
 
 ## Commands
 
-| Command                              | What it does                                                                                                          |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `npm install`                        | installs every workspace                                                                                              |
-| `npm run build`                      | builds every workspace (contracts and payment-qr first)                                                               |
-| `npm test`                           | every workspace's tests (the contract's `cargo test` included)                                                        |
-| `npm run typecheck`                  | every workspace's type check                                                                                          |
-| `npm run lint`                       | ESLint + Prettier everywhere, `cargo fmt --check` + `clippy -D warnings` for the contract                             |
-| `npm run compile -w @pier/contracts` | rebuilds the release wasm into `src/p2p-market.artifact.ts` (the artifact test fails if source and artifact disagree) |
-| `npm run dev:stack -- --testnet`     | the whole market locally on Stellar testnet (section 4 of the handoff)                                                |
-| `npm run dev:mock -w @pier/web`      | the whole web with an in-browser mock API and a demo wallet                                                           |
+| Command                                    | What it does                                                                                                          |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `npm install`                              | installs every workspace                                                                                              |
+| `npm run build`                            | builds every workspace (contracts and payment-qr first)                                                               |
+| `npm test`                                 | every workspace's tests (the contract's `cargo test` included)                                                        |
+| `npm run typecheck`                        | every workspace's type check                                                                                          |
+| `npm run lint`                             | ESLint + Prettier everywhere, `cargo fmt --check` + `clippy -D warnings` for the contract                             |
+| `npm run compile -w @pier/contracts`       | rebuilds the release wasm into `src/p2p-market.artifact.ts` (the artifact test fails if source and artifact disagree) |
+| `npm run dev:stack -- --testnet`           | the whole market locally on Stellar testnet (section 4 of the handoff)                                                |
+| `npm run railway -- env\|seed --web <url>` | the testnet market on Railway: the API's variables, then the hosted seed (handoff, section 4)                         |
+| `npm run dev:mock -w @pier/web`            | the whole web with an in-browser mock API and a demo wallet                                                           |
 
 Before finishing a task: run the type check, lint and tests of every workspace you touched, and say
 what was verified and what was not.

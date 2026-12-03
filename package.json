@@ -18,6 +18,7 @@
     "lint": "npm run lint --workspaces --if-present",
     "format": "prettier --write .",
     "dev:stack": "node scripts/dev-stack.ts",
+    "railway": "node scripts/railway.ts",
     "dev:simulate": "npm run dev:simulate-transfer -w @pier/api --"
   },
   "devDependencies": {

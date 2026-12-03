@@ -154,8 +154,30 @@ npm run dev:mock -w @pier/web        # the whole web with no backend (demo walle
   (`deploy/web-demo/Caddyfile`). The pages carry no demo notice (the team's choice); the README
   says the deployed app is a demo. On Railway: a service from the repo with
   `RAILWAY_DOCKERFILE_PATH=deploy/web-demo/Dockerfile`. It needs no API, database, keys or Pollar.
-  The full market on testnet is a separate deployment (API, Postgres, the web behind one origin,
-  the merchant bots), not built yet.
+- **Hosted testnet market (2026-12-02, Railway):** the market `dev:stack -- --testnet` deployed,
+  served publicly with Pollar sign-in. Four Railway services:
+  - Postgres (Railway's);
+  - the API, `deploy/api/Dockerfile`: migrations, then the API with `NODE_ENV=production` and
+    its jobs on; variables from `npm run railway -- env --web https://<app>` (writes
+    `.dev-stack/railway-api.env`: the stack's matcher, sponsor and SEP-10 keys, `HOST=::`,
+    `TRUST_PROXY=2`), plus `DATABASE_URL` as a reference to the Postgres service;
+  - the app, `deploy/app/Dockerfile`: the web built for the test tier with
+    `VITE_POLLAR_PUBLISHABLE_KEY` (a build argument), served by Caddy, which proxies `/v1` and
+    `/.well-known` to `API_UPSTREAM` (the API's private domain, port 4000) so the web and the API
+    share one origin (session cookie, SEP-10 home domain);
+  - the market makers, the same API image with `PIER_ROLE=market-makers`
+    (`scripts/market-makers.ts`): the three bots and the 60 s repricing (bot offers last 15 min).
+    Its variables come from `npm run railway -- seed --web https://<app>`, run from the machine
+    that holds `.dev-stack/` once the app answers: it seeds the hosted database through the
+    public API and sets the bots up again (keys and on-chain liquidity reused), writing
+    `.dev-stack/railway-{seed,merchants}.json` and `railway-market-makers.env`. The local
+    `stack.json` and `merchants.json` are only read.
+
+  The app's origin must be in the Pollar app's allowed origins and redirect URIs. The demo
+  service stays as a fallback. Not verified from the agent's sandbox (no Docker Hub, no Prisma
+  engines, no outbound to Railway): the Docker builds, Caddy and the first seed are checked on
+  Railway itself.
+
 - A phone cannot use the local stack: the camera, the service worker and installing need HTTPS,
   so phone testing waits for a deployment (the owner's VPS, never a tunnel).
 

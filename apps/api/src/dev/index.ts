@@ -40,6 +40,13 @@ export {
 } from '@/dev/stellar-dev';
 export { localApiEnv } from '@/dev/local-env';
 export {
+  envFile,
+  hostedApiEnv,
+  parseMarketMakers,
+  type HostedStack,
+  type MarketMaker,
+} from '@/dev/hosted';
+export {
   DevApi,
   organizationWithKey,
   registerAccount,
