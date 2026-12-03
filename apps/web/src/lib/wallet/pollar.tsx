@@ -4,9 +4,8 @@
    - The provider sits beside the app, not around it: nothing waits for it, and its own modals
      (signature confirmations, co-signer approvals, recovery) render as overlays.
    - Its network follows the market tier: testnet for test, mainnet for live.
-   - Login: email code or Google (Pollar's hosted flow, in a small window the app paints while it
-     loads and closes as soon as the sign-in settles: src/lib/wallet/oauth-window.ts); external
-     wallets (Freighter, Albedo) through the adapters @pollar/core registers by itself.
+   - Login: email code or Google (Pollar's hosted flow); external wallets (Freighter, Albedo)
+     through the adapters @pollar/core registers by itself.
    - Transactions: `signTx(xdr, { skipSponsorship: true })`: our API pays fees and reserves, not
      Pollar. Sign-in challenges: `stellar.sep10.sign`.
    - A passkey smart wallet (a C address) cannot sign SEP-10 or classic transactions: it is
@@ -15,13 +14,7 @@ import '@pollar/react/styles.css';
 import { useEffect, useMemo } from 'react';
 import { PollarProvider, usePollar } from '@pollar/react';
 import { PollarClient, type AuthState } from '@pollar/core';
-import { fmt, useI18n } from '@/i18n';
 import { PASSPHRASES } from '@/lib/stellar/network';
-import {
-  closeOAuthWindow,
-  openOAuthWindow,
-  setOAuthWindowCopy,
-} from '@/lib/wallet/oauth-window';
 import { publishPollar, type ExternalWalletId } from '@/lib/wallet/pollar-store';
 import { WalletError, type StellarWallet } from '@/lib/wallet/types';
 
@@ -122,10 +115,6 @@ function pollarWallet(
 
 function Controller({ network }: { network: Network }) {
   const p = usePollar();
-  const { lang, t } = useI18n();
-  useEffect(() => {
-    setOAuthWindowCopy({ lang, opening: fmt(t.common.wallet.connecting, { wallet: 'Google' }) });
-  }, [lang, t]);
   const client = p.getClient();
   const info = p.isAuthenticated && p.verified ? p.wallet : null;
   const unsupported = !!info && info.custody === 'smart';
@@ -172,22 +161,14 @@ function Controller({ network }: { network: Network }) {
       async google() {
         const done = waitFor(client, (s) => s.step === 'authenticated');
         client.login({ provider: 'google' });
-        try {
-          await done;
-        } finally {
-          // Signed in, failed or cancelled: Pollar's closing page has nothing more to say.
-          closeOAuthWindow();
-        }
+        await done;
       },
       async external(id: ExternalWalletId) {
         const done = waitFor(client, (s) => s.step === 'authenticated');
         client.login({ provider: id });
         await done;
       },
-      cancel: () => {
-        closeOAuthWindow();
-        client.cancelLogin();
-      },
+      cancel: () => client.cancelLogin(),
       logout: async () => logout(),
     });
   }, [client, wallet, unsupported, configStatus, logout]);
@@ -205,7 +186,7 @@ export function pollarClientFor(apiKey: string, network: Network): PollarClient 
   const key = `${network}:${apiKey}`;
   let client = clients.get(key);
   if (!client) {
-    client = new PollarClient({ apiKey, stellarNetwork: network, openAuthUrl: openOAuthWindow });
+    client = new PollarClient({ apiKey, stellarNetwork: network });
     clients.set(key, client);
   }
   return client;
