@@ -2,7 +2,8 @@
    add money, pay by QR) as rows, and ends with two ways in (create an account, sign in). On a
    phone it opens on a night scene: Pier's logo draws itself in with Stellar's beside it and the
    pill «USDC on Stellar, no network fees», then a sheet slides up with the words and the way in
-   (once per visit, never with reduced motion). From a tablet up the logos and the pill head the
+   (once per visit, never with reduced motion). The way in stays pinned to the foot of the phone's
+   screen, so it shows on the first screen whatever the phone's height; the words scroll behind it. From a tablet up the logos and the pill head the
    words, and the brand panel (the symbol in a glass lens) sits on the right. Each way in opens a
    plain page with the form (src/components/wallet/SignIn.tsx), split in two from a tablet up. The
    screen stays on the route the person was going to, so after signing in they land there (a
@@ -140,11 +141,13 @@ function Intro({ onMode }: { onMode: (m: AuthMode) => void }) {
         <AuraPanel />
       </div>
       {/* Phone: a night scene with the logos and the pill (drawn in the first time), then a sheet
-          slides up with the words, what the app does and the way in at the foot. */}
+          slides up with the words and what the app does; the way in is pinned to the screen's
+          foot. `overflow-clip`, not hidden: a hidden overflow would stop the pinning. The negative
+          margin takes back the frame's bottom padding, so the sheet reaches the screen's edge. */}
       <div
-        className={`night-scene flex flex-1 flex-col overflow-hidden md:hidden ${intro ? '' : 'no-intro'}`}
+        className={`night-scene -mb-[calc(16px+env(safe-area-inset-bottom,0px))] flex flex-1 flex-col overflow-clip md:hidden ${intro ? '' : 'no-intro'}`}
       >
-        <div className="tone-dark relative px-5 pt-3 pb-14 text-ink">
+        <div className="tone-dark relative px-5 pt-3 pb-12 text-ink">
           <svg
             aria-hidden="true"
             viewBox="0 0 390 300"
@@ -177,12 +180,12 @@ function Intro({ onMode }: { onMode: (m: AuthMode) => void }) {
               <ThemeToggle />
             </span>
           </div>
-          <div className="intro-settle relative mt-10 flex flex-col items-center gap-4">
+          <div className="intro-settle relative mt-6 flex flex-col items-center gap-4">
             <Lockup size={52} intro />
             <Badge className="intro-sheet-in" />
           </div>
         </div>
-        <div className="intro-sheet relative -mt-7 flex flex-1 flex-col rounded-t-[28px] bg-paper px-5 pt-7 pb-[calc(20px+env(safe-area-inset-bottom,0px))]">
+        <div className="intro-sheet relative -mt-7 flex flex-1 flex-col rounded-t-[28px] bg-paper px-5 pt-7">
           <div className="intro-sheet-in">
             <h1 className="display text-[clamp(2rem,9vw,2.4rem)]">{w.title}</h1>
             <p className="mt-3 text-[1.0625rem] text-ink-2">{w.lede}</p>
@@ -190,7 +193,12 @@ function Intro({ onMode }: { onMode: (m: AuthMode) => void }) {
           <div className="intro-sheet-in mt-6">
             <Features />
           </div>
-          <div className="intro-sheet-in mt-auto flex flex-col gap-2 pt-8">{buttons}</div>
+          <div
+            data-testid="welcome-way-in"
+            className="welcome-way-in intro-sheet-in sticky bottom-0 z-10 -mx-5 mt-auto flex flex-col gap-2 px-5 pt-6 pb-[calc(16px+env(safe-area-inset-bottom,0px))]"
+          >
+            {buttons}
+          </div>
         </div>
       </div>
     </>
