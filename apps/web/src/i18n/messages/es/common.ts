@@ -105,6 +105,7 @@ const common = {
     reconnect: 'Para firmar, ingresa de nuevo con tu wallet.',
     rejected: 'Cancelaste en la wallet. No se envió nada.',
     failed: 'La wallet no pudo completar el pedido. Prueba de nuevo.',
+    notReady: 'Tu cuenta todavía se está preparando. Prueba de nuevo en unos segundos.',
     pending:
       'Esta wallet necesita la aprobación de tu otro dispositivo. Apruébala ahí y prueba de nuevo.',
     unsupported: 'Esta wallet no puede firmar aquí. Ingresa con email o Google.',

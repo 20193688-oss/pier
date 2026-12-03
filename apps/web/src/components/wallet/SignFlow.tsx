@@ -56,7 +56,9 @@ export function signError(common: Messages['common'], e: unknown): string {
           ? common.wallet.unsupported
           : e.kind === 'mismatch'
             ? common.wallet.mismatch
-            : common.wallet.failed;
+            : e.message === 'not_ready'
+              ? common.wallet.notReady
+              : common.wallet.failed;
   if (e instanceof ApiError)
     return e.status === 0
       ? common.errors.network

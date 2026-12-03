@@ -1,7 +1,7 @@
 /* Pieces several app screens share: an activity row and the list that groups rows by day, the
    activation card, a dollar amount with its local-money equivalent, a key/value list, and the
    local-currency picker. */
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { fmt, useI18n } from '@/i18n';
 import { Icon, type IconName } from '@/components/ui/Icon';
@@ -27,6 +27,7 @@ import { isDollarToken, localValue, usd } from '@/lib/app/money';
 import { fromBaseUnits, toBaseUnits } from '@/lib/p2p/amounts';
 import { useAppData } from '@/features/app/data';
 import { useSession } from '@/lib/session';
+import { usePollarApi } from '@/lib/wallet/pollar-store';
 import { install, usePwa } from '@/lib/pwa';
 import type { ActivityItem, AppTransfer } from '@/lib/app/types';
 
@@ -235,8 +236,26 @@ export function ActivationCard() {
   const { session } = useSession();
   const toast = useToast();
   const [done, setDone] = useState(false);
+  // A wallet Pollar is still creating: Pollar adds the account (and USDC, when its app enables it
+  // for every wallet) by itself in a few seconds, and refuses any signature until then. Wait, then
+  // read the balances again: the card goes away if nothing is left to do.
+  const pollar = usePollarApi();
+  const preparing =
+    !!pollar?.preparing && !!session && pollar.wallet?.address === session.address;
+  const wasPreparing = useRef(false);
+  useEffect(() => {
+    if (preparing) wasPreparing.current = true;
+    else if (wasPreparing.current) {
+      wasPreparing.current = false;
+      refresh();
+      // The USDC trustline can land a few seconds after the account.
+      const later = setTimeout(refresh, 6000);
+      return () => clearTimeout(later);
+    }
+  }, [preparing, refresh]);
   if (!network || !token || !session) return null;
   if (done) return <Notice tone="ok">{a.done}</Notice>;
+  if (preparing) return <Notice>{a.preparing}</Notice>;
   return (
     <section className="sheet p-4" aria-labelledby="activate-h">
       <div className="flex items-start gap-3">
