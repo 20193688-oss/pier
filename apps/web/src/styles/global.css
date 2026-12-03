@@ -1336,6 +1336,11 @@
   .intro-settle {
     animation: intro-settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.9s both;
   }
+  /* The welcome's way in, pinned to the phone screen's foot: the sheet's paper behind it, faded
+     in at the top so the words scrolling under it fade out. */
+  .welcome-way-in {
+    background: linear-gradient(to bottom, transparent, var(--paper) 24px);
+  }
   .intro-sheet {
     animation: intro-sheet 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 2.1s both;
   }

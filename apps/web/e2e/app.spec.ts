@@ -456,6 +456,25 @@ test("send to someone's CVU in Argentina: their name and account only, no ID ask
   expect(errors).toEqual([]);
 });
 
+test('the welcome on a short phone: the two ways in show on the first screen, pinned to its foot', async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/app?lang=es');
+  await page.reload(); // in place, with no entrance to wait for
+  const create = page.getByRole('button', { name: 'Crear cuenta', exact: true });
+  const signIn = page.getByRole('button', { name: 'Iniciar sesión', exact: true });
+  await expect(create).toBeInViewport();
+  await expect(signIn).toBeInViewport();
+  // The words scroll behind it: at the page's end the way in is still on screen.
+  await page.mouse.wheel(0, 2000);
+  await expect(create).toBeInViewport();
+  await expect(page.getByRole('heading', { level: 1, name: 'Tus soles, en dólares digitales' })).toBeAttached();
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});
+
 test('the welcome: Pier with Stellar, the pill, and the same two ways in (Spanish)', async ({
   page,
 }) => {
