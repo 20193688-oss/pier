@@ -46,7 +46,8 @@ con historial. No hay libro de anuncios ni regateo.
 ## Demo
 
 - **Video (máx. 3 min):** _pendiente_
-- **App desplegada (demo):** https://pierweb-production.up.railway.app. Es la web completa (landing, app de pagos en `/app`, panel en `/dashboard` y documentación en `/docs`) con datos de ejemplo en soles, sin backend: entra con cualquier email y cualquier código de 6 dígitos. Aquí no se mueve dinero ni se firma nada en Stellar; el mercado funcionando en testnet se ve en el video.
+- **App en Stellar testnet:** https://pier-app-production.up.railway.app. El mercado funcionando de verdad: entras con tu email o tu cuenta de Google (Pollar crea tu wallet de Stellar), compras USDC de testnet en soles y un cambista automático libera la orden en segundos; envías a un @usuario y cada movimiento se ve en [stellar.expert](https://stellar.expert/explorer/testnet/contract/CDBJ5Q7PY5AK4PZIESJH2WTSQNXH4KTV73F2USCMFEASJEMUCSNLVUB5). Es testnet: el dinero es de prueba y las transferencias bancarias se simulan.
+- **Demo con datos de ejemplo (respaldo):** https://pierweb-production.up.railway.app. La misma web sin backend: entra con cualquier email y cualquier código de 6 dígitos; no se mueve dinero ni se firma nada en Stellar.
 - **Modo demo local** (sin backend, datos de ejemplo en soles): `npm run dev:mock -w @pier/web`
 
 ## Stellar testnet
@@ -64,7 +65,8 @@ con historial. No hay libro de anuncios ni regateo.
 Activos del mercado en testnet: USDC de Circle (emisor
 `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`) y XLM. Mercado desplegado el
 2-dic-2026 con `npm run dev:stack -- --testnet`: cuentas y contrato nuevos del equipo; los tres
-cambistas con «(bot)» aceptan y liberan órdenes solos.
+cambistas con «(bot)» aceptan y liberan órdenes solos. Publicado en Railway (API, Postgres, web y
+cambistas automáticos); los pasos están en `docs/HANDOFF.md`, sección 4.
 
 ## Arquitectura
 
