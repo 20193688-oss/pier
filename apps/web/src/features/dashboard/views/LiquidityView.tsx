@@ -272,6 +272,7 @@ export function LiquidityView() {
 
       {registering && (
         <RegisterDialog
+          registered={(load.data ?? []).map((a) => a.address)}
           onClose={() => setRegistering(false)}
           onDone={() => {
             setRegistering(false);
@@ -687,7 +688,16 @@ function ActionDialog({
     submitted, names this account, this app's home and web-auth domains, is signed by the key this
     origin's stellar.toml publishes, and expires within minutes; the wallet must hand back that
     same transaction, signed. */
-function RegisterDialog({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
+function RegisterDialog({
+  registered,
+  onClose,
+  onDone,
+}: {
+  /* The organization's wallets: the signed-in one among them has nothing left to register. */
+  registered: string[];
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const { t } = useI18n();
   const r = t.p2p.liquidity.registerForm;
   const d = t.dash.liq;
@@ -765,7 +775,16 @@ function RegisterDialog({ onClose, onDone }: { onClose: () => void; onDone: () =
         <div className="border-t border-line pt-4">
           <h3 className="text-[1.05rem]">{r.signTitle}</h3>
           <p className="mt-1 mb-3 text-[0.9375rem] text-ink-2">{r.signBody}</p>
-          {wallet ? (
+          {wallet && registered.includes(wallet.address) ? (
+            // Each wallet proves itself by signing, so only the signed-in one can be registered,
+            // and this one already is: say so before any signature, with the way to add another.
+            <div className="flex flex-col gap-3" data-testid="register-already">
+              <div className="rounded-[14px] bg-well px-4 py-3">
+                <Address value={wallet.address} />
+              </div>
+              <Notice>{d.alreadyThisOne}</Notice>
+            </div>
+          ) : wallet ? (
             <div className="flex flex-col gap-3">
               <div className="rounded-[14px] bg-well px-4 py-3">
                 <p className="text-[0.8125rem] font-semibold text-ink-3">{d.registering}</p>

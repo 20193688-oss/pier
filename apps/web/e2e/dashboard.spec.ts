@@ -180,5 +180,12 @@ test('a new wallet: create an organization and register the wallet with a SEP-10
   await page.getByRole('button', { name: /Registrar/ }).first().click();
   await page.getByRole('dialog').getByRole('button', { name: /Registrar|Firmar/ }).last().click();
   await expect(page.getByText('Billetera registrada')).toBeVisible({ timeout: 20_000 });
+  // Registered: opening the form again says so before any signature, and how to add another.
+  await page.getByRole('button', { name: /Registrar/ }).first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByTestId('register-already')).toContainText(
+    'ya está registrada en esta organización',
+  );
+  await expect(dialog.getByRole('button', { name: 'Firmar y registrar' })).toHaveCount(0);
   expect(errors).toEqual([]);
 });

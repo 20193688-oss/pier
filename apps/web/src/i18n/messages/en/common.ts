@@ -143,6 +143,9 @@ const common: typeof es = {
     unavailable: 'This is not available right now.',
     forbidden: 'Your role in this organization does not allow this.',
     badResponse: 'We got an answer we cannot show. Nothing was done.',
+    insufficientBalance:
+      'The wallet does not hold that much of this token. Check its balance or try a smaller amount. Nothing was signed.',
+    accountMissing: 'The wallet is not active on this network yet. Nothing was signed.',
   },
   time: {
     seconds: '{n} s',

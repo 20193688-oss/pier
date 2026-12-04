@@ -10,7 +10,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { market as marketApi, type Scope } from '@/lib/api/endpoints';
+import { TEST_ONLY, market as marketApi, type Scope } from '@/lib/api/endpoints';
 import type { Tier } from '@/lib/api/client';
 import type { OrgMembership } from '@/lib/api/types';
 import type { P2pMarket } from '@/lib/p2p/types';
@@ -54,7 +54,10 @@ export function DashProvider({ orgs, children }: { orgs: OrgMembership[]; childr
     const saved = read(ORG_KEY);
     return orgs.some((o) => o.id === saved) ? saved! : orgs[0].id;
   });
-  const [tier, setTierState] = useState<Tier>(() => (read(TIER_KEY) === 'live' ? 'live' : 'test'));
+  // A test-only deployment has no live market: always test, whatever this device remembers.
+  const [tier, setTierState] = useState<Tier>(() =>
+    !TEST_ONLY && read(TIER_KEY) === 'live' ? 'live' : 'test',
+  );
   const [market, setMarket] = useState<P2pMarket | null | undefined>(undefined);
   const org = orgs.find((o) => o.id === orgId) ?? orgs[0];
 
