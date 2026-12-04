@@ -1,40 +1,96 @@
 # Pier
 
-**De soles a dólares digitales, con Yape.** Un mercado P2P de USDC contra moneda local sobre
-Stellar, con una app de pagos para personas, un panel para comercios y una API pública.
+**Tus soles en dólares digitales, pagando con Yape, Plin o transferencia interbancaria.**
+
+Pier es un mercado donde personas y cambistas intercambian moneda local por dólares digitales
+(USDC) sobre la red Stellar. La persona escribe cuánto quiere cambiar y Pier elige al cambista; el
+dinero queda protegido en un contrato hasta que ambos lados cumplen. Incluye una app de pagos para
+personas, un panel para cambistas y negocios, y una API pública.
+
+Empieza en el Perú con soles, y ya admite otras seis monedas de la región: boliviano, peso
+argentino, real brasileño, peso mexicano, peso colombiano y peso chileno, cada una con sus medios
+de pago locales.
 
 Proyecto del equipo **Los Estellares** para la buildathon **Stellar Codember Perú 2026**.
 
 ## El problema
 
-En el Perú los pagos digitales ya son cotidianos con Yape y Plin, pero pasar de soles a dólares
-digitales todavía depende de exchanges extranjeros y de su mercado P2P. No hay una rampa nativa de
-Stellar, regulada y operativa, que conecte los soles con la red.
+En el Perú pagamos todos los días con Yape, Plin y transferencias, pero cambiar soles por dólares
+digitales todavía obliga a usar exchanges extranjeros, pensados para traders y llenos de pasos que
+confunden a quien nunca usó cripto. En Stellar no existe una rampa regulada y operativa para soles.
 
-Quien quiere ahorrar, enviar o cobrar en dólares digitales termina usando plataformas pensadas
-para traders, con pasos que confunden a quien nunca usó cripto.
+Del otro lado, quienes hoy cambian dólares (cambistas formales e informales) no tienen una forma
+segura de ofrecer dólares digitales sin arriesgarse a que no les paguen o a no cumplir ellos.
 
-**Usuario objetivo:** personas en el Perú que ya usan Yape, Plin o transferencias por CCI y quieren
-dólares digitales sin aprender cripto; y negocios que cobran en soles y quieren recibir o pagar en
-USDC.
+**Para quién es:**
+
+- **Personas** que ya usan Yape, Plin o CCI y quieren ahorrar, enviar o cobrar en dólares
+  digitales sin aprender cripto.
+- **Cambistas** que quieren vender y comprar dólares digitales con su propia liquidez, sin
+  entregársela a nadie.
+- **Negocios** que cobran en soles y quieren recibir o pagar en USDC.
 
 ## La solución
 
-Pier es un mercado P2P donde la persona solo escribe un monto y el mercado elige a un cambista
-con historial. No hay libro de anuncios ni regateo.
+**Para las personas:** escribes un monto en soles, Pier elige a un cambista con historial y, antes
+de confirmar, te muestra el precio, la comisión del mercado (0,5 %) y lo que recibes. Pagas con
+Yape, Plin o CCI y los USDC llegan a tu wallet en segundos. Entras con tu correo o Google: la
+wallet de Stellar se crea sola, y no necesitas XLM ni pagas comisiones de red: esas las cubre
+Pier.
 
-- **Compra y vende USDC pagando con Yape, Plin o CCI.** La cotización muestra el precio, la
-  comisión y el monto final antes de confirmar.
-- **Sin custodia.** Los USDC del cambista quedan bloqueados en un contrato de Soroban hasta que
-  quien recibe los soles confirma que llegaron. Si se vence el plazo, se devuelven solos; si hay
-  desacuerdo, decide un árbitro que solo puede repartir entre comprador y vendedor.
-- **Sin comisiones de red para el usuario.** La API paga las comisiones de Stellar (fee-bump) y
-  patrocina la activación de cuentas.
-- **Fácil de empezar.** Se entra con correo o Google y la wallet de Stellar se crea sola (Pollar).
-- **Envíos y pagos.** Enviar y recibir USDC por @usuario, enlace o QR; pagar el QR de una tienda
-  (Yape, Plin) a través de un cambista del mercado.
-- **Para negocios.** Cobros en soles con link o QR que se reciben en USDC, pagos masivos, bots de
-  cambista y webhooks, todo por API.
+**Para los cambistas:** depositan sus USDC en el contrato del mercado (siguen siendo suyos y pueden
+retirarlos cuando quieran), publican sus precios y reciben órdenes. Ganan con la diferencia entre
+el precio al que compran y al que venden. Pueden atender a mano desde el panel o conectar un bot
+que acepta y libera solo.
+
+**Cómo se protege el dinero:** en cada orden, los USDC quedan bloqueados en un contrato de Soroban
+hasta que quien recibe la moneda local confirma que llegó. Si el plazo vence, vuelven solos a quien
+los puso; si hay un desacuerdo, un árbitro solo puede repartirlos entre comprador y vendedor. Pier
+nunca tiene una clave que pueda moverlos.
+
+**Cómo se sostiene Pier:** Pier cobra una sola comisión: 0,5 % en cada compra de USDC, descontada
+de lo que recibe el comprador. Se muestra antes de confirmar y en el detalle de cada movimiento.
+Enviar, recibir y retirar no tienen comisión de Pier. Con esa comisión, Pier paga las comisiones de
+red de Stellar y la activación de las cuentas de sus usuarios.
+
+## Casos de uso
+
+**Quiero comprar y vender dólares digitales.** Ana vive en Lima y quiere guardar parte de su sueldo
+en dólares. Abre Pier, escribe 100 soles y ve cuántos USDC recibe, ya con la comisión. Paga con
+Yape a la cuenta que le muestra la app y toca «Ya transferí»; en segundos tiene sus USDC. Cuando
+necesita soles, retira: un cambista le deposita en su Yape o en su cuenta y ella libera los USDC al
+ver el dinero.
+
+**Quiero enviar dinero a otro país.** Luis trabaja en Lima y su hermana vive en Buenos Aires. Compra
+USDC con Yape y se los envía a su @usuario: llegan en segundos y sin comisión. Ella los vende en
+Pier a un cambista argentino y recibe pesos en su cuenta (CVU o alias). Funciona igual con Bolivia,
+Brasil, México, Colombia y Chile.
+
+**Quiero ser cambista y ganar un dinero extra.** Pedro ya cambia dólares en su barrio. Crea su
+organización en el panel, registra su billetera, deposita USDC en el contrato y publica sus precios
+y sus medios de cobro (Yape, Plin, CCI). Pier le asigna órdenes; él confirma cuando le llega la
+plata y gana con la diferencia de precio. Su dinero sigue siendo suyo: lo retira cuando quiera, y
+si quiere atender sin estar pendiente, conecta un bot.
+
+**Tengo una bodega y quiero cobrar en dólares digitales.** Rosa crea un cobro en el panel y recibe
+un enlace y un QR. Su cliente paga en soles con Yape o transferencia, como siempre; un cambista del
+mercado recibe esos soles y Rosa recibe USDC.
+
+**Viajo y quiero pagar con QR en otro país.** Carlos está de visita en Buenos Aires o en São Paulo.
+Escanea el QR del comercio (el QR interoperable argentino o PIX en Brasil) con Pier: un cambista
+local le paga al comercio en su moneda y Carlos paga con sus USDC.
+
+**Quiero pagar a muchas personas a la vez.** Un estudio de diseño paga a sus freelancers. Sube un
+archivo con los montos y las cuentas; cada pago se valida antes de enviarse, se sigue por separado
+y llega a cada persona en su moneda local.
+
+**Quiero recibir pagos de amigos o clientes.** Desde «Recibir», Ana comparte su QR o su enlace de
+pago; quien tenga Pier le paga en segundos. Otras wallets de Stellar (Lobstr, Freighter) pueden
+pagarle con el QR estándar SEP-7.
+
+**Quiero integrar Pier en mi propia app.** Una fintech usa la API pública para ofrecer compra y venta
+de USDC a sus usuarios, con claves de prueba y de producción, webhooks firmados y, si quiere, su
+propia comisión de integrador.
 
 ### Por qué Stellar
 
