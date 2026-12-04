@@ -9,14 +9,14 @@ import { Notice, Skeleton } from '@/components/ui/controls';
 import { OrderChat } from '@/components/p2p/OrderChat';
 import { app } from '@/lib/api/app';
 import { trade } from '@/lib/api/endpoints';
-import { dateTime, money, shortAddress } from '@/lib/format';
+import { dateTime, money, percent, shortAddress } from '@/lib/format';
 import { decimalsFrom } from '@/lib/p2p/normalize';
 import { isTerminal } from '@/lib/p2p/orders';
-import { toBaseUnits } from '@/lib/p2p/amounts';
+import { buyerNetUnits, toBaseUnits } from '@/lib/p2p/amounts';
 import { explorerLink } from '@/lib/stellar/network';
 import { useAppData } from '@/features/app/data';
 import { Screen } from '@/features/app/shell';
-import { Facts, useUsd } from '@/features/app/parts';
+import { Facts, VOID_STATUSES, useUsd } from '@/features/app/parts';
 import type { AppTransfer } from '@/lib/app/types';
 import type { P2pOrder } from '@/lib/p2p/types';
 
@@ -48,6 +48,46 @@ export default function ActivityDetail() {
   const { type, id = '' } = useParams();
   const { market, network, token } = useAppData();
   const fmtUsd = useUsd();
+  /** How an order's money added up: a purchase's fiat paid, the market's fee and what reached
+      the wallet (as the contract pays it); a sale's or QR payment's dollars out and the money paid,
+      at the order's rate. */
+  const orderBreakdown = (o: P2pOrder, decimals: number): [string, string][] => {
+    const gross = toBaseUnits(o.tokenAmount, decimals) ?? '0';
+    const paidFiat = money(lang, o.fiatAmount, o.currency);
+    const price = Number(o.price);
+    const rateRow: [string, string] = [
+      a.rate,
+      fmt(a.rateValue, {
+        rate: Number.isFinite(price)
+          ? price.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 4 })
+          : o.price,
+        currency: o.currency,
+      }),
+    ];
+    // What arrives is said in the past once the order completed, as ahead while it runs, and not
+    // at all when it was cancelled or expired (nothing arrived).
+    const voided = VOID_STATUSES.has(o.status);
+    const done = o.status === 'completed';
+    if (o.kind === 'BUY') {
+      const net = buyerNetUnits(gross, o.feeBps, o.integratorFeeBps);
+      const fee = (BigInt(gross) - BigInt(net)).toString();
+      const bps = (o.feeBps ?? 0) + (o.integratorFeeBps ?? 0);
+      const rows: [string, string][] = [
+        [a.youPaid, paidFiat],
+        rateRow,
+        [
+          fmt(a.marketFee, { pct: percent(lang, bps / 10_000) }),
+          fee === '0' ? fmtUsd('0') : `−${fmtUsd(fee)}`,
+        ],
+      ];
+      if (!voided) rows.push([done ? a.youGot : a.youWillGet, fmtUsd(net)]);
+      return rows;
+    }
+    const rows: [string, string][] = [[a.fromBalance, fmtUsd(gross)], rateRow];
+    if (o.kind !== 'SELL') rows.push([a.youPaid, paidFiat]);
+    else if (!voided) rows.push([done ? a.youGotFiat : a.youWillGetFiat, paidFiat]);
+    return rows;
+  };
   const [transfer, setTransfer] = useState<AppTransfer | null | undefined>(undefined);
   const [order, setOrder] = useState<P2pOrder | null | undefined>(undefined);
 
@@ -102,6 +142,8 @@ export default function ActivityDetail() {
               ],
               [a.to, transfer.toHandle ? `@${transfer.toHandle}` : shortAddress(transfer.to)],
               ...(transfer.note ? ([[a.note, transfer.note]] as [string, string][]) : []),
+              // A send between wallets has no market fee, and the network's is Pier's.
+              [a.fee, fmt(a.noFee, { brand: t.common.brand })],
               [a.date, dateTime(lang, transfer.createdAt)],
             ]}
           />
@@ -143,11 +185,21 @@ export default function ActivityDetail() {
               {money(lang, order.fiatAmount, order.currency)}
             </p>
             <p className="num text-ink-3">
-              {fmtUsd(toBaseUnits(order.tokenAmount, token?.decimals ?? 7) ?? '0')}
+              {/* What the balance moved by: a purchase pays the buyer net of its fees. */}
+              {fmtUsd(
+                order.kind === 'BUY'
+                  ? buyerNetUnits(
+                      toBaseUnits(order.tokenAmount, token?.decimals ?? 7) ?? '0',
+                      order.feeBps,
+                      order.integratorFeeBps,
+                    )
+                  : (toBaseUnits(order.tokenAmount, token?.decimals ?? 7) ?? '0'),
+              )}
             </p>
           </div>
           <Facts
             rows={[
+              ...orderBreakdown(order, token?.decimals ?? 7),
               [t.trade.summary.merchant, order.merchant?.displayName || '-'],
               [a.date, dateTime(lang, order.createdAt)],
               [

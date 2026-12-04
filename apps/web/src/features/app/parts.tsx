@@ -24,7 +24,7 @@ import { hasUnseen } from '@/lib/p2p/chat';
 import { seenAt } from '@/lib/p2p/chat-seen';
 import { savedRecipient } from '@/lib/p2p/steps';
 import { isDollarToken, localValue, usd } from '@/lib/app/money';
-import { fromBaseUnits, toBaseUnits } from '@/lib/p2p/amounts';
+import { buyerNetUnits, fromBaseUnits, toBaseUnits } from '@/lib/p2p/amounts';
 import { useAppData } from '@/features/app/data';
 import { useSession } from '@/lib/session';
 import { usePollarApi } from '@/lib/wallet/pollar-store';
@@ -88,7 +88,7 @@ export function useCurrencyPicker() {
 }
 
 /** Orders that ended without moving anything: their row is struck through. */
-const VOID_STATUSES = new Set(['failed', 'cancelled', 'expired', 'rejected']);
+export const VOID_STATUSES = new Set(['failed', 'cancelled', 'expired', 'rejected']);
 
 const who = (handle: string | null, address: string, outside: string) =>
   handle ? `@${handle}` : address ? shortAddress(address) : outside;
@@ -141,7 +141,11 @@ export function ActivityRow({ item }: { item: ActivityItem }) {
     sub = [money(lang, o.fiatAmount, o.currency), timeOnly(lang, o.createdAt)]
       .filter(Boolean)
       .join(' · ');
-    amount = fmtUsd(toBaseUnits(o.tokenAmount, decimals) ?? '0');
+    // What the wallet's balance moved by: a purchase pays the buyer net of the order's fees.
+    const units = toBaseUnits(o.tokenAmount, decimals) ?? '0';
+    amount = fmtUsd(
+      o.kind === 'BUY' ? buyerNetUnits(units, o.feeBps, o.integratorFeeBps) : units,
+    );
     to = `/app/activity/order/${o.id}`;
     unread = !!o.chat && hasUnseen(o.chat, 'creator', seenAt('app', o.id));
     if (VOID_STATUSES.has(o.status))
@@ -323,8 +327,13 @@ export function Facts({ rows }: { rows: [string, ReactNode][] }) {
     <dl className="sheet px-4 py-1">
       {rows.map(([k, v]) => (
         <div key={k} className="flex items-start justify-between gap-4 py-3">
-          <dt className="text-ink-3">{k}</dt>
-          <dd className="num min-w-0 text-right font-medium break-words">{v}</dd>
+          <dt className="min-w-0 text-ink-3">{k}</dt>
+          {/* A short value (an amount, a date) stays on one line and the label wraps instead. */}
+          <dd
+            className={`num min-w-0 text-right font-medium ${typeof v === 'string' && v.length <= 24 ? 'shrink-0 whitespace-nowrap' : 'break-words'}`}
+          >
+            {v}
+          </dd>
         </div>
       ))}
     </dl>

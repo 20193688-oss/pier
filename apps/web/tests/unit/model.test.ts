@@ -10,6 +10,7 @@ import {
   parseFiat,
   gteUnits,
   bpsOf,
+  buyerNetUnits,
   bpsLabel,
 } from '@/lib/p2p/amounts';
 import { OPERATOR_PERMS, permsToMask, maskToPerms, isValidMask } from '@/lib/p2p/perms';
@@ -312,4 +313,13 @@ test('an action already done is read as done, not as an error', () => {
   assert.equal(showsOutcome('open', 'pending'), false);
   assert.equal(showsOutcome('open', 'failed'), false);
   assert.equal(showsOutcome('withdraw', 'completed'), false, 'not an order action');
+});
+
+test('buyerNetUnits: a purchase reaches the buyer less its fees, each rounded down as the contract does', () => {
+  // A real one on the hosted testnet: 28.54 USDC at the market's 0.5% reached the wallet as 28.3973.
+  assert.equal(buyerNetUnits('285400000', 50, 0), '283973000');
+  assert.equal(buyerNetUnits('1000000', 50, 100), '985000');
+  assert.equal(buyerNetUnits('199', 50, undefined), '199', 'a fee that rounds to nothing');
+  assert.equal(buyerNetUnits('1000', undefined, undefined), '1000');
+  assert.equal(buyerNetUnits('not units', 50, 0), '0');
 });
