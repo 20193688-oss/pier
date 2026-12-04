@@ -139,6 +139,10 @@ const landing = {
         a: 'En Stellar. Las comisiones de red las paga {brand}: no necesitas tener XLM.',
       },
       {
+        q: '¿Funciona fuera del Perú?',
+        a: 'Sí. Además del sol, {brand} admite el boliviano, el peso argentino, el real, el peso mexicano, el peso colombiano y el peso chileno, con los medios de pago de cada país. Puedes enviar USDC a un @usuario en otro país y esa persona los cambia a su moneda con un cambista local.',
+      },
+      {
         q: '¿Qué pasa si transfiero y el cambista no libera?',
         a: 'Reportas un problema desde la orden. Los USDC siguen bloqueados y un revisor decide con los comprobantes, entre tú y el cambista.',
       },
@@ -148,7 +152,7 @@ const landing = {
       },
       {
         q: '¿Cuánto cuesta?',
-        a: 'El precio de cada cambista y la comisión del mercado se muestran antes de abrir la orden. Recibes exactamente lo que dice la cotización.',
+        a: 'Una sola comisión de {brand}: 0,5 % cuando compras USDC, descontada de lo que recibes y mostrada antes de confirmar. Enviar, recibir y retirar no tienen comisión de {brand}, y las comisiones de red las paga {brand}. El precio de cada cambista también se ve antes de abrir la orden.',
       },
       {
         q: '¿Por qué tiene que ser una cuenta a mi nombre?',

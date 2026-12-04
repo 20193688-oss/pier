@@ -139,6 +139,10 @@ const landing: typeof es = {
         a: 'Stellar. {brand} pays the network fees: you do not need any XLM.',
       },
       {
+        q: 'Does it work outside Peru?',
+        a: 'Yes. Besides the sol, {brand} takes the boliviano, the Argentine peso, the real, the Mexican peso, the Colombian peso and the Chilean peso, with each country’s payment methods. You can send USDC to an @handle in another country, and that person changes it into their currency with a local merchant.',
+      },
+      {
         q: 'What if I transfer and the merchant does not release?',
         a: 'Report a problem from the order. The USDC stays locked and a reviewer decides with the receipts, between you and the merchant.',
       },
@@ -148,7 +152,7 @@ const landing: typeof es = {
       },
       {
         q: 'How much does it cost?',
-        a: 'Each merchant’s price and the market fee show before you open the order. You receive exactly what the quote says.',
+        a: 'One {brand} fee only: 0.5% when you buy USDC, taken from what you receive and shown before you confirm. Sending, receiving and withdrawing carry no {brand} fee, and {brand} pays the network fees. Each merchant’s price also shows before you open the order.',
       },
       {
         q: 'Why must the account be in my name?',
