@@ -17,7 +17,7 @@ import { Field, Notice, Switch } from '@/components/ui/controls';
 import { CopyButton, CopyRow, Qr } from '@/components/ui/misc';
 import { Icon } from '@/components/ui/Icon';
 import { CurrencyMark, PickerSheet, TokenMark } from '@/components/p2p/parts';
-import { currencyName, shortAddress } from '@/lib/format';
+import { currencyName, shortAddress, shortPaymentLink } from '@/lib/format';
 import { isQrRail } from '@/lib/p2p/qr-pay';
 import { useSession } from '@/lib/session';
 import { parseDecimal, toBaseUnits } from '@/lib/p2p/amounts';
@@ -229,7 +229,9 @@ export default function Receive() {
             {shareButtons(plain)}
             {!profile?.handle && <p className="text-[0.875rem] text-ink-3">{r.noHandle}</p>}
             <div className="sheet w-full divide-y divide-line px-5 text-left">
-              {plain && !sep7 && <CopyRow label={r.link} value={plain} />}
+              {plain && !sep7 && (
+                <CopyRow label={r.link} value={plain} shown={shortPaymentLink(plain)} />
+              )}
               <CopyRow label={r.address} value={address} shown={shortAddress(address)} />
             </div>
             <div className="w-full text-left">{sep7Row}</div>
@@ -296,7 +298,7 @@ export default function Receive() {
               {shareButtons(value)}
               {value && !sep7 && (
                 <div className="sheet w-full px-5 text-left">
-                  <CopyRow label={r.link} value={value} />
+                  <CopyRow label={r.link} value={value} shown={shortPaymentLink(value)} />
                 </div>
               )}
               <div className="w-full">{sep7Row}</div>

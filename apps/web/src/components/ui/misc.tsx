@@ -1,5 +1,5 @@
 /* Small pieces: copy-to-clipboard, the order status pill, a QR code, a live clock, an address. */
-import { useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import QRCode from 'qrcode';
 import { fmt, useT } from '@/i18n';
 import { Icon } from '@/components/ui/Icon';
@@ -72,8 +72,25 @@ export function CopyRow({
     <div className="flex items-center justify-between gap-3 py-3">
       <div className="min-w-0">
         <div className="text-[0.8125rem] text-ink-3">{label}</div>
-        <div className={`num break-all ${big ? 'text-[1.125rem] font-semibold' : 'font-medium'}`}>
-          {shown ?? value}
+        <div
+          // A shortened value wraps only where it must, and after a slash first («site…/» then
+          // «@handle»); a whole value (an account number, a full link) may break anywhere.
+          className={`num ${shown ? '[overflow-wrap:anywhere]' : 'break-all'} ${big ? 'text-[1.125rem] font-semibold' : 'font-medium'}`}
+          // Shortened: the whole value on hover and for assistive tech.
+          title={shown ? value : undefined}
+        >
+          {shown === undefined
+            ? value
+            : shown.split('/').map((part, i) => (
+                <Fragment key={i}>
+                  {i > 0 && (
+                    <>
+                      /<wbr />
+                    </>
+                  )}
+                  {part}
+                </Fragment>
+              ))}
         </div>
       </div>
       <CopyButton value={value} label={label} />
