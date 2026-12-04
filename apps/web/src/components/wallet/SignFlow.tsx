@@ -66,7 +66,11 @@ export function signError(common: Messages['common'], e: unknown): string {
         ? common.errors.limited
         : e.code === 'bad_response'
           ? common.errors.badResponse
-          : common.errors.generic;
+          : e.code === 'insufficient_balance'
+            ? common.errors.insufficientBalance
+            : e.code === 'account_missing'
+              ? common.errors.accountMissing
+              : common.errors.generic;
   return common.wallet.failed;
 }
 

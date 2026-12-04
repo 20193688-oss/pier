@@ -7,7 +7,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router';
 import { useDocumentMeta, useI18n } from '@/i18n';
 import { sessionGate, useSession } from '@/lib/session';
-import { orgs as orgsApi } from '@/lib/api/endpoints';
+import { TEST_ONLY, orgs as orgsApi } from '@/lib/api/endpoints';
 import { errorMessage } from '@/lib/api/messages';
 import { Logo } from '@/components/ui/Logo';
 import { Icon, type IconName } from '@/components/ui/Icon';
@@ -409,6 +409,8 @@ function TierSwitch({ id, compact = false }: { id: string; compact?: boolean }) 
   const { t } = useI18n();
   const d = t.dash;
   const { tier, setTier } = useDash();
+  // A test-only deployment has nothing live to switch to (the test banner still says where you are).
+  if (TEST_ONLY) return null;
   return (
     <div className={compact ? 'shrink-0' : 'flex flex-col gap-1.5'}>
       <span

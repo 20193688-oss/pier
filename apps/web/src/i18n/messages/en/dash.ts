@@ -127,6 +127,8 @@ const dash: typeof es = {
     alreadyRegistered: 'That wallet is already registered.',
     registering: 'The wallet you signed in with is registered',
     otherWallet: 'To register another wallet, sign out and sign in with it.',
+    alreadyThisOne:
+      'The wallet you signed in with is already registered in this organization. To register another, sign out and sign in with it.',
     explorer: 'View on the explorer',
     sign: 'Sign and register',
   },

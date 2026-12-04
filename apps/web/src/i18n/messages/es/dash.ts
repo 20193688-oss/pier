@@ -127,6 +127,8 @@ const dash = {
     alreadyRegistered: 'Esa billetera ya está registrada.',
     registering: 'Se registra la wallet con la que ingresaste',
     otherWallet: 'Para registrar otra billetera, sal e ingresa con ella.',
+    alreadyThisOne:
+      'La wallet con la que ingresaste ya está registrada en esta organización. Para registrar otra, sal e ingresa con ella.',
     explorer: 'Ver en el explorador',
     sign: 'Firmar y registrar',
   },

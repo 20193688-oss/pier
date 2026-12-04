@@ -144,6 +144,9 @@ const common = {
     unavailable: 'Esto no está disponible por ahora.',
     forbidden: 'Tu rol en esta organización no permite hacer esto.',
     badResponse: 'Recibimos una respuesta que no podemos mostrar. No se hizo nada.',
+    insufficientBalance:
+      'La billetera no tiene ese monto de este token. Revisa su saldo o prueba con un monto menor. No se firmó nada.',
+    accountMissing: 'La billetera todavía no está activa en esta red. No se firmó nada.',
   },
   time: {
     seconds: '{n} s',

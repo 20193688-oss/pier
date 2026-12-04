@@ -62,6 +62,9 @@ const TIER_FROM_ENV: Tier | null =
       ? 'live'
       : null;
 export const APP_TIER: Tier = TIER_FROM_ENV ?? 'live';
+/** A deployment built for the test tier alone (VITE_APP_TIER=test, the hosted testnet market):
+    there is no live market to show, so the dashboard stays on test and offers no switch. */
+export const TEST_ONLY = TIER_FROM_ENV === 'test';
 
 /* --- Sign-in with a Stellar wallet (SEP-10) --- */
 
