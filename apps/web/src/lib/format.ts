@@ -68,6 +68,22 @@ export function currencyName(code: string, lang: string): string {
 export const shortAddress = (a: string) =>
   a && a.length > 14 ? `${a.slice(0, 6)}…${a.slice(-4)}` : a;
 
+/** A payment link, short enough to read at a glance: the start of the site, then whom it pays
+    ("pier-app-produc…/@ana", "pier-app-produc…/GABC12…WXYZ"). The copy and share buttons always
+    carry the whole link; this is only what the row shows. A link it cannot read stays whole. */
+export function shortPaymentLink(link: string): string {
+  let url: URL;
+  try {
+    url = new URL(link);
+  } catch {
+    return link;
+  }
+  const to = url.searchParams.get('to');
+  if (!to) return link;
+  const host = url.host.length > 15 ? `${url.host.slice(0, 15)}…` : `${url.host}`;
+  return `${host}/${to.startsWith('@') ? to : shortAddress(to)}`;
+}
+
 /** A date and time ("19 nov 2026, 14:05"). */
 export function dateTime(lang: string, iso: string | null | undefined): string {
   if (!iso) return '';

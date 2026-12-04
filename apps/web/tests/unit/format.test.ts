@@ -1,6 +1,6 @@
 /* format.test.ts: money, token amounts, rates, durations and addresses in the reader's language
    (src/lib/format.ts), and the catalogs' placeholder filler (src/i18n/format.ts). */
-import { test } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 import assert from 'node:assert/strict';
 import {
   ago,
@@ -16,6 +16,7 @@ import {
   plainAmount,
   rate,
   shortAddress,
+  shortPaymentLink,
   timeOnly,
   units,
 } from '@/lib/format';
@@ -122,4 +123,25 @@ test('feeUnits: a fee in two decimals, and "< 0,01" when it rounds to nothing', 
   assert.equal(feeUnits('es', '0.003', 'USDC'), `<${NBSP}0,01${NBSP}USDC`);
   assert.equal(feeUnits('es', '0', 'USDC'), `0,00${NBSP}USDC`);
   assert.equal(feeUnits('es', 'n/a', 'USDC'), `n/a${NBSP}USDC`);
+});
+
+describe('shortPaymentLink', () => {
+  const site = 'https://pier-app-production.up.railway.app';
+  it('shows the start of the site and whom the link pays', () => {
+    expect(shortPaymentLink(`${site}/app/send?to=%40freddy_mercury&asset=USDC`)).toBe(
+      'pier-app-produc…/@freddy_mercury',
+    );
+    expect(
+      shortPaymentLink(
+        `${site}/app/send?to=GATA4CXKFLB4ULW7WZVJSL4VMQ5Z4U3EDYMVZ5ZHO2T4F3SZVQK462J&amount=10`,
+      ),
+    ).toBe('pier-app-produc…/GATA4C…462J');
+  });
+  it('keeps a short site whole', () => {
+    expect(shortPaymentLink('http://localhost:3100/app/send?to=%40ana')).toBe('localhost:3100/@ana');
+  });
+  it('leaves a link it cannot read as it is', () => {
+    expect(shortPaymentLink('not a link')).toBe('not a link');
+    expect(shortPaymentLink(`${site}/app/send?asset=USDC`)).toBe(`${site}/app/send?asset=USDC`);
+  });
 });

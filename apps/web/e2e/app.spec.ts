@@ -91,9 +91,11 @@ test('receive: a payment link with a handle, or a SEP-7 request (English)', asyn
     for (const d of digits) await keypad.getByRole('button', { name: d, exact: true }).click();
   };
   await type('20');
-  // The handle taken right after sign-in (suggested from user@demo.test) names the payee.
-  const link = page.getByText(/\/app\/send\?to=%40user&amount=20&asset=USDC/);
+  // The handle taken right after sign-in (suggested from user@demo.test) names the payee. The row
+  // shows the link shortened (the site's start and the payee); the whole link is its title.
+  const link = page.getByTitle(/\/app\/send\?to=%40user&amount=20&asset=USDC/);
   await expect(link).toBeVisible();
+  await expect(link).toHaveText(/\/@user$/);
   await expect(page.getByText(/≈ 74\.00\sPEN/)).toBeVisible({ timeout: 15_000 });
   // Asked in local money instead: the request carries the dollars, and says what arrives.
   await page.getByTestId('receive-unit').click();
@@ -101,14 +103,14 @@ test('receive: a payment link with a handle, or a SEP-7 request (English)', asyn
   await expect(page.getByTestId('receive-unit')).toHaveAccessibleName(/PEN/);
   await type('37');
   await expect(page.getByText('About $10.00 reaches your wallet.')).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText(/\/app\/send\?to=%40user&amount=10(\.00)?&asset=USDC/)).toBeVisible();
+  await expect(page.getByTitle(/\/app\/send\?to=%40user&amount=10(\.00)?&asset=USDC/)).toBeVisible();
   // The picker lists the network's tokens and every currency (the mock network has USDC only).
   await page.getByTestId('receive-unit').click();
   await expect(page.getByRole('dialog').getByRole('button', { name: /^USDC/ })).toBeVisible();
   await expect(page.getByRole('dialog').getByRole('button', { name: /^PEN/ })).toBeVisible();
   await page.keyboard.press('Escape');
   await page.getByRole('switch', { name: 'For other Stellar wallets' }).click();
-  await expect(page.getByText(/\/app\/send/)).toHaveCount(0);
+  await expect(page.getByTitle(/\/app\/send/)).toHaveCount(0);
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
