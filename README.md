@@ -165,14 +165,14 @@ comprobantes.
 
 ## Pier frente a otras opciones
 
-|                                         | Pier                                                                                                                        | Binance P2P                                                                    | Casas de cambio digitales                 | Anchor regulado en Stellar                      |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------- | ----------------------------------------------- |
-| Quién guarda el dinero durante la orden | Un contrato en Soroban; nadie puede moverlo fuera de sus reglas                                                             | Binance                                                                        | La casa de cambio                         | La empresa del anchor                           |
-| Cómo se elige la contraparte            | El mercado asigna el mejor precio y, a igual precio, la mejor reputación                                                    | La persona elige un anuncio de una lista                                       | La empresa es la contraparte              | La empresa es la contraparte                    |
-| Medios de pago en soles                 | Yape, Plin y CCI                                                                                                            | Yape, Plin y bancos                                                            | Transferencia bancaria                    | Transferencia bancaria                          |
-| Qué entrega                             | USDC en una wallet de Stellar                                                                                               | Cripto dentro de Binance                                                       | Dólares en una cuenta bancaria            | USDC en Stellar, a través de wallets integradas |
-| Costo para la persona                   | Comisión de protocolo (configurable hasta 3%; 0% en el lanzamiento) más el precio del cambista, mostrado antes de confirmar | Sin comisión visible al tomar un anuncio; el costo va en el precio del anuncio | Diferencia entre precio de compra y venta | Según cada anchor                               |
-| Para empresas                           | API, cobros con link o QR, pagos masivos y webhooks                                                                         | —                                                                              | —                                         | API para wallets y fintechs                     |
+|                                         | Pier                                                                                                                                                     | Binance P2P                                                                    | Casas de cambio digitales                 | Anchor regulado en Stellar                      |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------- | ----------------------------------------------- |
+| Quién guarda el dinero durante la orden | Un contrato en Soroban; nadie puede moverlo fuera de sus reglas                                                                                          | Binance                                                                        | La casa de cambio                         | La empresa del anchor                           |
+| Cómo se elige la contraparte            | El mercado asigna el mejor precio y, a igual precio, la mejor reputación                                                                                 | La persona elige un anuncio de una lista                                       | La empresa es la contraparte              | La empresa es la contraparte                    |
+| Medios de pago en soles                 | Yape, Plin y CCI                                                                                                                                         | Yape, Plin y bancos                                                            | Transferencia bancaria                    | Transferencia bancaria                          |
+| Qué entrega                             | USDC en una wallet de Stellar                                                                                                                            | Cripto dentro de Binance                                                       | Dólares en una cuenta bancaria            | USDC en Stellar, a través de wallets integradas |
+| Costo para la persona                   | Comisión de Pier de 0,5 % (configurable; 0 % durante la campaña de lanzamiento en red principal) más el precio del cambista, mostrado antes de confirmar | Sin comisión visible al tomar un anuncio; el costo va en el precio del anuncio | Diferencia entre precio de compra y venta | Según cada anchor                               |
+| Para empresas                           | API, cobros con link o QR, pagos masivos y webhooks                                                                                                      | —                                                                              | —                                         | API para wallets y fintechs                     |
 
 Las referencias de mercado son públicas y cambian con frecuencia; se toman como aproximadas.
 
@@ -180,9 +180,9 @@ Las referencias de mercado son públicas y cambian con frecuencia; se toman como
 
 Pier es un mercado de dos lados: necesita personas que quieran cambiar y cambistas con liquidez.
 
-- **Campaña de lanzamiento sin comisión.** Una oferta pública para los primeros usuarios y cambistas:
-  durante el lanzamiento no se cobra comisión de protocolo. El contrato permite fijarla en 0% sin
-  cambiar código, y la comisión se activa después, cuando haya volumen.
+- **Campaña de lanzamiento sin comisión.** Al lanzar en la red principal, los primeros usuarios y
+  cambistas no pagan la comisión de Pier (hoy, 0,5 % en testnet). El contrato permite fijarla en 0 %
+  sin cambiar código, y la comisión se activa después, cuando haya volumen.
 - **Qué gana el cambista.** El diferencial entre su precio de compra y de venta, sin pagar por
   publicar ofertas, con órdenes asignadas automáticamente y un historial público que mejora su
   posición en el mercado.
