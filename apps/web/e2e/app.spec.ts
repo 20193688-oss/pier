@@ -493,3 +493,23 @@ test('the welcome: Pier with Stellar, the pill, and the same two ways in (Spanis
   await expect(page.getByLabel('Email')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('activity: a purchase shows what was paid, the market fee and what reached the wallet (Spanish)', async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  await appSignIn(page, 'es', 'user');
+  await page.goto('/app/activity?lang=es');
+  await page.getByRole('link').filter({ hasText: 'Agregaste dinero' }).first().click();
+  const facts = page.locator('dl').first();
+  await expect(facts.getByText('Pagaste')).toBeVisible({ timeout: 15_000 });
+  await expect(facts.getByText(/Comisión del mercado/)).toBeVisible();
+  await expect(facts.getByText(/^−US\$/)).toBeVisible();
+  await expect(facts.getByText('Recibiste', { exact: true })).toBeVisible();
+  // A send between wallets: no market fee, and the network's is paid for the person.
+  await page.goto('/app/activity?lang=es');
+  await page.getByRole('link').filter({ hasText: 'Enviaste a' }).first().click();
+  await expect(page.getByText(/Sin comisión: la red la paga/)).toBeVisible({ timeout: 15_000 });
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

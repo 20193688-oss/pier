@@ -55,6 +55,19 @@ export function bpsOf(units: string, bps: number): string {
   return ((BigInt(units) * BigInt(bps)) / 10000n).toString();
 }
 
+/** What reaches the buyer of an order, in base units: the order's amount less the market's fee
+    and the integrator's (the contract takes both from the buyer's side, each rounded down). */
+export function buyerNetUnits(
+  units: string,
+  feeBps: number | undefined,
+  integratorFeeBps: number | undefined,
+): string {
+  if (!UNITS.test(units)) return '0';
+  const fees = BigInt(bpsOf(units, feeBps ?? 0)) + BigInt(bpsOf(units, integratorFeeBps ?? 0));
+  const net = BigInt(units) - fees;
+  return (net > 0n ? net : 0n).toString();
+}
+
 /** A bps rate as a percent a person reads ("1.5%" for 150), in the reader's language. */
 export function bpsLabel(bps: number, lang = 'en'): string {
   const n = Number(bps) / 100;
