@@ -101,7 +101,7 @@ propia comisión de integrador.
 
 ## Demo
 
-- **Video (máx. 3 min):** _pendiente_
+- **Video (máx. 3 min):** https://www.loom.com/share/908d9f8d35eb460182574fb2d933bc0e
 - **App en Stellar testnet:** https://pier-app-production.up.railway.app. El mercado funcionando de verdad: entras con tu email o tu cuenta de Google (Pollar crea tu wallet de Stellar), compras USDC de testnet en soles y un cambista automático libera la orden en segundos; envías a un @usuario y cada movimiento se ve en [stellar.expert](https://stellar.expert/explorer/testnet/contract/CDBJ5Q7PY5AK4PZIESJH2WTSQNXH4KTV73F2USCMFEASJEMUCSNLVUB5). Es testnet: el dinero es de prueba y las transferencias bancarias se simulan.
 - **Demo con datos de ejemplo (respaldo):** https://pierweb-production.up.railway.app. La misma web sin backend: entra con cualquier email y cualquier código de 6 dígitos; no se mueve dinero ni se firma nada en Stellar.
 - **Modo demo local** (sin backend, datos de ejemplo en soles): `npm run dev:mock -w @pier/web`
